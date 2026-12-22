@@ -33,12 +33,17 @@ const Header = () => {
 
   return (
     <nav className='wrap'>
-      <Link to='/'>
+      <Link to='/' className='logo'>
         <img src='/assets/icons/lofi-logo.gif' alt='' />
       </Link>
       <div className='nav-menu'></div>
       <div className='nav-menu'>
-        <a target='_blank' rel='noreferrer' href={CONSTANTS.AUTHOR_GITHUB_LINK}>
+        <a
+          target='_blank'
+          rel='noreferrer'
+          href={CONSTANTS.AUTHOR_GITHUB_LINK}
+          aria-label='GitHub'
+        >
           <i className='fab fa-github'></i>
           <span>GitHub</span>
         </a>

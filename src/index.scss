@@ -1,6 +1,17 @@
+html,
 body {
-  overflow-y: scroll;
-  overflow-x: hidden;
+  height: 100%;
+}
+
+/* The whole app is a single screen: pin it to the visible viewport */
+#root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+body {
+  overflow: hidden;
   /* // Disable Text Selection */
   user-select: none;
   -webkit-user-select: none;
