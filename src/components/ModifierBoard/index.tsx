@@ -24,6 +24,12 @@ import TodoList from "../TodoList";
 import { IModifierBoardProps } from "../../types/interface";
 import { RootState } from "../../store/store";
 
+const moods = [
+  { id: "sleep", name: "Sleep", icon: "fa-moon" },
+  { id: "jazzy", name: "Jazzy", icon: "fa-guitar" },
+  { id: "chill", name: "Chill", icon: "fa-coffee" },
+];
+
 const ModifierBoard = ({
   seconds,
   minutes,
@@ -31,7 +37,6 @@ const ModifierBoard = ({
   isRunning,
   pause,
   resume,
-  restart,
   setTimerHandler,
   setTimerStart,
   timerStart,
@@ -92,12 +97,8 @@ const ModifierBoard = ({
     setOpenFocus(false);
   };
 
-  const changeMoodHandler = (e: any) => {
-    dispatch(changeMoodStatus(e.target.id));
-  };
-
-  const changeVolumeHandler = (e: any) => {
-    dispatch(changeVolume(e.target.value));
+  const changeVolumeHandler = (_: Event, value: number | number[]) => {
+    dispatch(changeVolume(value as number));
   };
 
   return (
@@ -127,30 +128,17 @@ const ModifierBoard = ({
         <div className='modifierBox'>
           <h4>Mood</h4>
           <div className='options'>
-            <div
-              id='sleep'
-              onClick={changeMoodHandler}
-              className={`item ` + (moodMode === "sleep" ? "active" : "")}
-            >
-              <i id='sleep' className='fas fa-moon fa-2x'></i>
-              <span id='sleep'>Sleep</span>
-            </div>
-            <div
-              id='jazzy'
-              onClick={changeMoodHandler}
-              className={`item ` + (moodMode === "jazzy" ? "active" : "")}
-            >
-              <i id='jazzy' className='fas fa-guitar fa-2x'></i>
-              <span id='jazzy'>Jazzy</span>
-            </div>
-            <div
-              id='chill'
-              onClick={changeMoodHandler}
-              className={`item ` + (moodMode === "chill" ? "active" : "")}
-            >
-              <i id='chill' className='fas fa-coffee fa-2x'></i>
-              <span id='chill'>Chill</span>
-            </div>
+            {moods.map(({ id, name, icon }) => (
+              <button
+                key={id}
+                aria-pressed={moodMode === id}
+                onClick={() => dispatch(changeMoodStatus(id))}
+                className={`item ${moodMode === id ? "active" : ""}`}
+              >
+                <i className={`fas ${icon} fa-2x`}></i>
+                <span>{name}</span>
+              </button>
+            ))}
           </div>
           <div className='volume'>
             <Stack
@@ -162,6 +150,7 @@ const ModifierBoard = ({
               <i className='fas fa-volume-down fa-lg'></i>
               <Slider
                 className='volume-slider'
+                aria-label='Volume'
                 value={volumeValue}
                 onChange={changeVolumeHandler}
               />
@@ -225,7 +214,6 @@ const ModifierBoard = ({
               isRunning={isRunning}
               pause={pause}
               resume={resume}
-              restart={restart}
               setTimerHandler={setTimerHandler}
               setTimerStart={setTimerStart}
               timerStart={timerStart}

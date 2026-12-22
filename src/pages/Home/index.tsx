@@ -1,4 +1,4 @@
-import{ useState } from "react";
+import { useState } from "react";
 
 import "./styles.scss";
 import ModifierBoard from "../../components/ModifierBoard";
@@ -96,7 +96,6 @@ const Home = () => {
         isRunning={isRunning}
         pause={pause}
         resume={resume}
-        restart={restart}
         setTimerHandler={setTimerHandler}
         setTimerStart={setTimerStart}
         timerStart={timerStart}
