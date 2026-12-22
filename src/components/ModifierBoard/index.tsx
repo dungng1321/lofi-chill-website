@@ -12,6 +12,10 @@ import { noises } from "../../data/noiseData";
 import BackgroundNoise from "../BackgroundNoise";
 import NoiseMixes from "../NoiseMixes";
 import ScenePicker from "../ScenePicker";
+import FocusClock from "../FocusClock";
+import useIdle from "../../hooks/useIdle";
+import useShortcut from "../../hooks/useShortcut";
+import { toggleFocusMode } from "../../store/slice/focusModeSlice";
 import { changeVolume } from "../../store/slice/changeVolumeSlice";
 import CountDownTimer from "../CountDownTimer";
 import Pomodoro from "../Pomodoro";
@@ -48,6 +52,27 @@ const ModifierBoard = ({
   // Lives here so it keeps running when the Focus panel is closed
   const pomodoro = usePomodoro();
 
+  const { enabled } = useAppSelector((state: RootState) => state.focusMode);
+  const isIdle = useIdle(enabled);
+  useShortcut(["f"], () => dispatch(toggleFocusMode()));
+
+  const focusClock = () => {
+    if (pomodoro.isRunning) {
+      return (
+        <FocusClock
+          secondsLeft={pomodoro.secondsLeft}
+          label={pomodoro.phase === "focus" ? "Time to focus" : "Take a break"}
+        />
+      );
+    }
+    if (timerStart && isRunning) {
+      return (
+        <FocusClock secondsLeft={hours * 3600 + minutes * 60 + seconds} />
+      );
+    }
+    return <FocusClock />;
+  };
+
   const rainSliderHandler = (_: Event, value: number | number[]) => {
     dispatch(
       setRain({
@@ -78,6 +103,7 @@ const ModifierBoard = ({
   return (
     <>
       <BackgroundNoise />
+      {isIdle && focusClock()}
       <div
         className={
           `modifier ` + (openMood && "mood ") + (openFocus && " focus ")
@@ -205,6 +231,14 @@ const ModifierBoard = ({
               timerStart={timerStart}
             />
           )}
+          <label className='focusSwitch'>
+            <input
+              type='checkbox'
+              checked={enabled}
+              onChange={() => dispatch(toggleFocusMode())}
+            />
+            Hide controls when idle (F)
+          </label>
           <h4>To do list</h4>
           <TodoList />
         </div>

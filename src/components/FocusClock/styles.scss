@@ -1,0 +1,53 @@
+.focusClock {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(8vh + env(safe-area-inset-top));
+  color: white;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+  cursor: none;
+  animation: focusClockIn 0.6s;
+
+  .focusClock__time {
+    font-size: clamp(48px, 12vmin, 160px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes focusClockIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.wrap,
+.footer,
+.wrapper,
+.modifier,
+.modifierBox {
+  transition: opacity 0.6s;
+
+  .focusMode & {
+    opacity: 0;
+  }
+}
+
+.focusSwitch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: #f3a952;
+  }
+}
