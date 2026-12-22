@@ -26,13 +26,9 @@ const Pomodoro = ({
         <TimerButton onClick={isRunning ? pause : start}>
           {isRunning ? 'Pause' : 'Start'}
         </TimerButton>
-        <TimerButton onClick={reset}>
-          Reset
-        </TimerButton>
+        <TimerButton onClick={reset}>Reset</TimerButton>
         {phase === 'break' && (
-          <TimerButton onClick={skipBreak}>
-            Skip break
-          </TimerButton>
+          <TimerButton onClick={skipBreak}>Skip break</TimerButton>
         )}
       </div>
       <p>Sessions today: {sessions}</p>

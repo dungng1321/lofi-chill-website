@@ -14,8 +14,8 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  padding: 0 calc(26px + env(safe-area-inset-right))
-    env(safe-area-inset-bottom) calc(26px + env(safe-area-inset-left));
+  padding: 0 calc(26px + env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    calc(26px + env(safe-area-inset-left));
   font-size: clamp(16px, 0.9vw, 24px);
 
   @media (max-width: 1024px) {

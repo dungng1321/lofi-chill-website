@@ -21,7 +21,8 @@ test('picking a song from the list plays it and closes the list', () => {
 
 test('the progress bar follows the song and can seek', () => {
   const { container } = openApp();
-  const audio = container.querySelector<HTMLAudioElement>('audio[src*="lofi"]')!;
+  const audio =
+    container.querySelector<HTMLAudioElement>('audio[src*="lofi"]')!;
   Object.defineProperty(audio, 'duration', { value: 125 });
   audio.currentTime = 65;
   act(() => {

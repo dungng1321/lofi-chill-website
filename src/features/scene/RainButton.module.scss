@@ -9,7 +9,11 @@
   right: calc(24px + env(safe-area-inset-right));
   color: white;
   font-size: 1rem;
-  font-family: Arial, Helvetica Neue, Helvetica, sans-serif;
+  font-family:
+    Arial,
+    Helvetica Neue,
+    Helvetica,
+    sans-serif;
   cursor: pointer;
 
   .button {

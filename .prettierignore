@@ -1,0 +1,8 @@
+.next
+out
+build
+coverage
+public
+yarn.lock
+next-env.d.ts
+CODE_OF_CONDUCT.md

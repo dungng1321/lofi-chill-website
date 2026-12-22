@@ -9,26 +9,24 @@ const setSlider = (name: string, value: number) =>
   fireEvent.change(screen.getByRole('slider', { name }), { target: { value } });
 
 const toggleMoodPanel = (container: HTMLElement) =>
-  fireEvent.click(
-    within(container).getByRole('button', { name: 'Mood' })
-  );
+  fireEvent.click(within(container).getByRole('button', { name: 'Mood' }));
 
 let playing: Set<HTMLMediaElement>;
 
 beforeEach(() => {
   localStorage.clear();
   playing = new Set();
-  vi
-    .spyOn(HTMLMediaElement.prototype, 'play')
-    .mockImplementation(function (this: HTMLMediaElement) {
-      playing.add(this);
-      return Promise.resolve();
-    });
-  vi
-    .spyOn(HTMLMediaElement.prototype, 'pause')
-    .mockImplementation(function (this: HTMLMediaElement) {
-      playing.delete(this);
-    });
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (
+    this: HTMLMediaElement
+  ) {
+    playing.add(this);
+    return Promise.resolve();
+  });
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (
+    this: HTMLMediaElement
+  ) {
+    playing.delete(this);
+  });
 });
 
 test('switching to a shorter playlist starts from its first song', () => {
