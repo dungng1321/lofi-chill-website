@@ -1,5 +1,4 @@
 .song-name {
-  position: relative;
   min-width: 0;
 
   button {
@@ -66,8 +65,9 @@
 }
 
 .playlist {
+  // Positioned from the player bar, so it never covers the progress bar
   position: absolute;
-  left: 0;
+  left: calc(16px + env(safe-area-inset-left));
   bottom: calc(100% + 12px);
   width: max-content;
   min-width: 200px;
