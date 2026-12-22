@@ -1,4 +1,5 @@
 import { IMix, noises, RAIN_ID } from '../data/noiseData';
+import { Scene } from './slice/sceneSlice';
 
 const KEY = 'settings';
 
@@ -9,6 +10,7 @@ export interface ISettings {
   rain: { rainMode: string | undefined; rainValue: number };
   noise: { volumes: Record<string, number> };
   mix: { saved: IMix[] };
+  scene: { scene: Scene };
 }
 
 const isVolume = (value: unknown): value is number =>
@@ -35,6 +37,9 @@ export const loadSettings = (): Partial<ISettings> => {
     }
     if (['day', 'night'].includes(saved.mode)) {
       settings.mode = { mode: saved.mode };
+    }
+    if (['room', 'camping'].includes(saved.scene)) {
+      settings.scene = { scene: saved.scene };
     }
     if (isVolume(saved.volume)) {
       settings.volume = { volumeValue: saved.volume };
@@ -73,6 +78,7 @@ export const saveSettings = (state: ISettings) => {
         rain: state.rain.rainValue,
         noise: state.noise.volumes,
         mixes: state.mix.saved,
+        scene: state.scene.scene,
       })
     );
   } catch {

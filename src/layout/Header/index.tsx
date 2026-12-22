@@ -18,8 +18,12 @@ const Header = () => {
   const dispatch = useDispatch();
   const { mode } = daynight;
 
+  const { scene } = useSelector((state: RootState) => state.scene);
+  // It is always night at the campsite
+  const isCamping = scene === "camping";
+
   const daynightHandler = () => {
-    dispatch(changeDayNight());
+    if (!isCamping) dispatch(changeDayNight());
   };
 
   useShortcut(["d"], daynightHandler);
@@ -50,7 +54,11 @@ const Header = () => {
           <i className='fab fa-github'></i>
           <span>GitHub</span>
         </a>
-        <DarkLightSwitch theme={mode} onChange={daynightHandler} />
+        <DarkLightSwitch
+          theme={isCamping ? "night" : mode}
+          onChange={daynightHandler}
+          disabled={isCamping}
+        />
 
         <button onClick={fullscreenHandler} className='fullscreen-btn'>
           <i className='fas fa-expand fa-lg'></i>

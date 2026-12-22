@@ -11,6 +11,7 @@ import { changeNoiseVolume } from "../../store/slice/noiseSlice";
 import { noises } from "../../data/noiseData";
 import BackgroundNoise from "../BackgroundNoise";
 import NoiseMixes from "../NoiseMixes";
+import ScenePicker from "../ScenePicker";
 import { changeVolume } from "../../store/slice/changeVolumeSlice";
 import CountDownTimer from "../CountDownTimer";
 import Pomodoro from "../Pomodoro";
@@ -141,6 +142,8 @@ const ModifierBoard = ({
               <i className='fas fa-volume-up fa-lg'></i>
             </Stack>
           </div>
+          <h5>Scene</h5>
+          <ScenePicker />
           <h5>Background Noise</h5>
           <NoiseMixes />
           <div className='backgroundNoise'>

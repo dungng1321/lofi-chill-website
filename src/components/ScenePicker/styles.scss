@@ -1,0 +1,26 @@
+.scenes {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 20px;
+
+  button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    color: inherit;
+    background-color: #14141d;
+
+    &[aria-pressed='true'] {
+      color: white;
+
+      i {
+        color: #f3a952;
+      }
+    }
+  }
+}
