@@ -13,6 +13,8 @@ import BackgroundNoise from "../BackgroundNoise";
 import NoiseMixes from "../NoiseMixes";
 import { changeVolume } from "../../store/slice/changeVolumeSlice";
 import CountDownTimer from "../CountDownTimer";
+import Pomodoro from "../Pomodoro";
+import usePomodoro from "../../hooks/usePomodoro";
 import TodoList from "../TodoList";
 import { IModifierBoardProps } from "../../types/interface";
 import { RootState } from "../../store/store";
@@ -41,6 +43,9 @@ const ModifierBoard = ({
 
   const [openMood, setOpenMood] = useState<boolean>(false);
   const [openFocus, setOpenFocus] = useState<boolean>(false);
+  const [timerTab, setTimerTab] = useState<"pomodoro" | "custom">("pomodoro");
+  // Lives here so it keeps running when the Focus panel is closed
+  const pomodoro = usePomodoro();
 
   const rainSliderHandler = (_: Event, value: number | number[]) => {
     dispatch(
@@ -167,18 +172,36 @@ const ModifierBoard = ({
       {openFocus && (
         <div className='modifierBox'>
           <h4>Focus Mode</h4>
-          <CountDownTimer
-            seconds={seconds}
-            minutes={minutes}
-            hours={hours}
-            isRunning={isRunning}
-            pause={pause}
-            resume={resume}
-            restart={restart}
-            setTimerHandler={setTimerHandler}
-            setTimerStart={setTimerStart}
-            timerStart={timerStart}
-          />
+          <div className='timerTabs'>
+            <button
+              aria-pressed={timerTab === "pomodoro"}
+              onClick={() => setTimerTab("pomodoro")}
+            >
+              Pomodoro
+            </button>
+            <button
+              aria-pressed={timerTab === "custom"}
+              onClick={() => setTimerTab("custom")}
+            >
+              Custom timer
+            </button>
+          </div>
+          {timerTab === "pomodoro" ? (
+            <Pomodoro {...pomodoro} />
+          ) : (
+            <CountDownTimer
+              seconds={seconds}
+              minutes={minutes}
+              hours={hours}
+              isRunning={isRunning}
+              pause={pause}
+              resume={resume}
+              restart={restart}
+              setTimerHandler={setTimerHandler}
+              setTimerStart={setTimerStart}
+              timerStart={timerStart}
+            />
+          )}
           <h4>To do list</h4>
           <TodoList />
         </div>
