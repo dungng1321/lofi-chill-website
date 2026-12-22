@@ -14,7 +14,7 @@ test('the camping scene replaces the room, is always night and is remembered', (
   first.unmount();
 
   const { container } = openApp();
-  expect(background(container)).toContain('truckCampBackground');
+  expect(background(container)).toContain('camping');
   const nightMode = screen.getByRole('switch', { name: 'Night mode' });
   expect(nightMode).toBeChecked();
   expect(nightMode).toBeDisabled();
@@ -48,7 +48,7 @@ test('rain also falls on the campsite', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Mood' }));
   fireEvent.click(screen.getByRole('button', { name: 'Camping' }));
-  expect(background(container)).toContain('truckCampBackground');
+  expect(background(container)).toContain('camping');
   expect(rain()).toBeInTheDocument();
   fireEvent.click(button);
   expect(rain()).toBeNull();

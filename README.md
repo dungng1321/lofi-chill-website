@@ -6,8 +6,8 @@ A quiet little room on the internet, where it can rain all night and nobody is i
 
 **[Come on in →](https://lofi-chill-website.vercel.app)**
 
-![A cozy room with lofi music playing](public/assets/imageDemo/demo1.png)
-![Another view of the room](public/assets/imageDemo/demo2.png)
+![A sunny room with the focus timer and a small to-do list](public/assets/imageDemo/demo-room.jpg)
+![Two friends by a campfire, under the stars and a little rain](public/assets/imageDemo/demo-camping.jpg)
 
 ## 🌙 In the room
 

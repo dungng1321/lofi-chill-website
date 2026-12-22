@@ -8,7 +8,7 @@ const videos = {
   'night-rain': '/assets/video/Night-rainny.mp4',
   'day-clear': '/assets/video/Day-sunny.mp4',
   'day-rain': '/assets/video/Day-rainny.mp4',
-  camping: '/assets/video/truckCampBackground.mp4',
+  camping: '/assets/video/camping.mp4',
 };
 
 type VideoId = keyof typeof videos;
