@@ -55,3 +55,23 @@
     font-size: 21px;
   }
 }
+
+// Only scrolls as a whole on screens too short for its content. Before that,
+// a child that can shrink (like a list) scrolls on its own.
+.fitContent {
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  max-height: calc(100dvh - #{$header-height} - #{$footer-height} - 16px);
+  padding-top: 16px;
+  padding-bottom: 24px;
+
+  > * {
+    flex: none;
+  }
+
+  @media #{$phone} {
+    max-height: calc(100dvh - #{$header-height} - #{$footer-height} - 64px);
+    padding-bottom: 20px;
+  }
+}

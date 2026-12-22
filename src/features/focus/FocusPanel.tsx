@@ -23,7 +23,7 @@ const FocusPanel = ({ pomodoro, countdown }: IFocusPanelProps) => {
   );
 
   return (
-    <Panel>
+    <Panel fitContent>
       <h4>Focus Mode</h4>
       <div className={styles.timerTabs}>
         <button
