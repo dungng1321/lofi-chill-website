@@ -1,16 +1,6 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { Provider } from 'react-redux';
-import App from './App';
-import { createStore } from './store/store';
-
-// A new store reads localStorage again, like reloading the page does
-const openApp = () =>
-  render(
-    <Provider store={createStore()}>
-      <App />
-    </Provider>
-  );
+import { openApp } from 'test/utils';
 
 const noiseAudio = (container: HTMLElement, file: string) =>
   container.querySelector(`audio[src*="${file}"]`) as HTMLAudioElement;

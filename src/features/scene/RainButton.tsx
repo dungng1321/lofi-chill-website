@@ -1,0 +1,31 @@
+import useShortcut from 'hooks/useShortcut';
+import { useAppDispatch, useAppSelector } from 'store/store';
+import { changeRainVolume } from './rainSlice';
+import './RainButton.scss';
+
+const RainButton = () => {
+  const dispatch = useAppDispatch();
+  const { volume } = useAppSelector((state) => state.rain);
+
+  const toggleRain = () => {
+    dispatch(changeRainVolume(volume > 0 ? 0 : 30));
+  };
+
+  useShortcut(['r'], toggleRain);
+
+  return (
+    <div className='wrapper'>
+      <button
+        className='button'
+        title='Rain (R)'
+        aria-label='Rain'
+        aria-pressed={volume > 0}
+        onClick={toggleRain}
+      >
+        <i className='icon fas fa-cloud-rain'></i>
+      </button>
+    </div>
+  );
+};
+
+export default RainButton;

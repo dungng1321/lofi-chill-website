@@ -1,0 +1,52 @@
+$accent: #f3a952;
+
+.options {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  height: 85px;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  color: inherit;
+  background-color: #14141d;
+  cursor: pointer;
+
+  &.active {
+    color: white;
+
+    i {
+      color: $accent;
+    }
+  }
+}
+
+.volume {
+  margin: 20px 0;
+  color: $accent;
+
+  .volume-slider {
+    color: $accent;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .item {
+    height: 72px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .item {
+    height: 110px;
+  }
+}

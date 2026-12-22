@@ -1,0 +1,15 @@
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 20px;
+
+  p {
+    margin: 0;
+  }
+
+  .pomodoro__phase {
+    color: #f3a952;
+  }
+}

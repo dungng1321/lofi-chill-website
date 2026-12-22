@@ -1,0 +1,55 @@
+$blue: #91ccc2;
+
+.wrapper {
+  position: absolute;
+  z-index: 10;
+  // Just below the header, centered above the side modifier bar
+  top: calc(max(56px + env(safe-area-inset-top), 10%) + 4px);
+  right: calc(24px + env(safe-area-inset-right));
+  color: white;
+  font-size: 1rem;
+  font-family: Arial, Helvetica Neue, Helvetica, sans-serif;
+  cursor: pointer;
+
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    padding: 0;
+    color: inherit;
+    border: 2px solid white;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 100px;
+    width: 44px;
+    height: 44px;
+    transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  // Touch screens keep :hover after a tap, which would leave it expanded
+  @media (hover: hover) {
+    .button:hover {
+      width: 125px;
+      background-color: rgba(0, 0, 0, 0.8);
+      box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.2);
+      color: $blue;
+      transition: 0.3s;
+      border: none;
+    }
+  }
+
+  .button:active {
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: 0.05s;
+  }
+
+  @media (min-width: 2200px) {
+    right: calc(28px + env(safe-area-inset-right));
+
+    .button {
+      width: 56px;
+      height: 56px;
+      font-size: 2rem;
+    }
+  }
+}
