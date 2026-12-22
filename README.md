@@ -10,6 +10,17 @@ This project is a lofi music website built using React.js. It provides a soothin
 
 - **Music Player**: The website includes a music player that allows users to play, pause, skip, and control the volume of the lofi music tracks.
 
+- **Noise mixes**: Start a ready-made mix of background noises, or save your own.
+
+### Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `Space` or `K` | Play / pause |
+| `N` / `P` | Next / previous song |
+| `R` | Rain on / off |
+| `D` | Day / night |
+
 ## Installation
 
 1. Clone the repository

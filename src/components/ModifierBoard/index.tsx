@@ -10,6 +10,7 @@ import { setRain } from "../../store/slice/rainSlice";
 import { changeNoiseVolume } from "../../store/slice/noiseSlice";
 import { noises } from "../../data/noiseData";
 import BackgroundNoise from "../BackgroundNoise";
+import NoiseMixes from "../NoiseMixes";
 import { changeVolume } from "../../store/slice/changeVolumeSlice";
 import CountDownTimer from "../CountDownTimer";
 import TodoList from "../TodoList";
@@ -136,6 +137,7 @@ const ModifierBoard = ({
             </Stack>
           </div>
           <h5>Background Noise</h5>
+          <NoiseMixes />
           <div className='backgroundNoise'>
             <div className='noise-option'>
               <p>City rain</p>

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "./styles.scss";
 import { RootState, useAppSelector } from "../../store/store";
+import useShortcut from "../../hooks/useShortcut";
 import { ISong } from "../../types/interface";
 
 export interface IPlayerProps {
@@ -30,6 +31,30 @@ const Player = ({ song, skipSong }: IPlayerProps) => {
     }
   }, [isPlaying, song.src]);
 
+  useShortcut([" ", "k"], () => setIsPlaying(!isPlaying));
+  useShortcut(["n"], () => skipSong(1));
+  useShortcut(["p"], () => skipSong(-1));
+
+  // Lock screen, notification and headset controls
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: song.name,
+      artist: "Lofi Chill",
+      artwork: [{ src: "/logo512.png", sizes: "512x512", type: "image/png" }],
+    });
+  }, [song.name]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    const { mediaSession } = navigator;
+    mediaSession.playbackState = isPlaying ? "playing" : "paused";
+    mediaSession.setActionHandler("play", () => setIsPlaying(true));
+    mediaSession.setActionHandler("pause", () => setIsPlaying(false));
+    mediaSession.setActionHandler("previoustrack", () => skipSong(-1));
+    mediaSession.setActionHandler("nexttrack", () => skipSong(1));
+  }, [isPlaying, skipSong]);
+
   return (
     <div className='music-player'>
       <audio
@@ -41,6 +66,7 @@ const Player = ({ song, skipSong }: IPlayerProps) => {
         <button
           className='skip-btn'
           aria-label='Previous song'
+          title='Previous song (P)'
           onClick={() => skipSong(-1)}
         >
           <img src='/assets/icons/prev.svg' alt='' />
@@ -48,6 +74,7 @@ const Player = ({ song, skipSong }: IPlayerProps) => {
         <button
           className='play-btn'
           aria-label={isPlaying ? "Pause" : "Play"}
+          title={isPlaying ? "Pause (Space)" : "Play (Space)"}
           onClick={() => setIsPlaying(!isPlaying)}
         >
           {isPlaying ? (
@@ -59,6 +86,7 @@ const Player = ({ song, skipSong }: IPlayerProps) => {
         <button
           className='skip-btn'
           aria-label='Next song'
+          title='Next song (N)'
           onClick={() => skipSong(1)}
         >
           <img src='/assets/icons/next.svg' alt='' />

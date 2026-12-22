@@ -1,0 +1,58 @@
+.mixes {
+  margin: 12px 0;
+
+  button {
+    border: none;
+    color: inherit;
+    background-color: #14141d;
+  }
+
+  .mixes__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mixes__button {
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+
+    &[aria-pressed='true'] {
+      color: #f3a952;
+    }
+  }
+
+  .mixes__saved {
+    display: flex;
+    max-width: 100%;
+
+    .mixes__button {
+      border-radius: 12px 0 0 12px;
+    }
+  }
+
+  .mixes__remove {
+    padding: 8px 12px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .mixes__form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 12px;
+      // Below 16px iPhones zoom in when the field is focused
+      font-size: max(16px, 1em);
+      color: white;
+      background-color: #14141d;
+      border: 1px solid gray;
+      border-radius: 12px;
+    }
+  }
+}

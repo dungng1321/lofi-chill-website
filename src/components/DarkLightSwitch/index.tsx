@@ -66,7 +66,7 @@ const DarkLightSwitch = ({ theme, onChange }: IDarkLightSwitchToggleProps) => {
           theme={theme}
           checked={theme === "night"}
           onChange={onChange}
-          inputProps={{ "aria-label": "Night mode" }}
+          inputProps={{ "aria-label": "Night mode", title: "Day/night (D)" }}
         />
       }
       label={""}
