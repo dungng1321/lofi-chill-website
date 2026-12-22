@@ -1,59 +1,49 @@
 .countdown {
-  height: 150px;
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 20px;
 
   .displayTime {
-    height: 80px;
-    align-items: center;
     display: flex;
+    align-items: center;
     justify-content: center;
   }
 
-  .countdownNotRun {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: -30px;
-    transform: translateY(50%);
-    
-
-    .input {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      margin-top: 10px;
-
-      span {
-        color: white;
-        margin: 0 5px;
-      }
-
-      .number-input {
-        width: 40px;
-        margin: 5px;
-        color: white;
-        background-color: #14141d;
-        border: 1px solid gray;
-        border-radius: 5px;
-      }
-    }
-  }
-
+  .countdownNotRun,
   .countdownRunning {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 12px;
+  }
+
+  .input {
+    display: flex;
     justify-content: center;
-    transform: translateY(20%);
+    align-items: center;
+    gap: 6px;
+
+    span {
+      color: white;
+    }
+
+    .number-input {
+      width: 44px;
+      height: 36px;
+      text-align: center;
+      color: white;
+      background-color: #14141d;
+      border: 1px solid gray;
+      border-radius: 5px;
+    }
   }
 }
 
 .buttonTimer {
-  margin: 5px;
-  padding: 5px 10px;
+  margin: 0 5px;
+  padding: 8px 14px;
   border-radius: 5px;
-  color: #4e5054;
+  color: #c3c6cc;
   background-color: #14141d;
   border: 1px solid gray;
 
@@ -61,8 +51,4 @@
     background-color: #f3a952;
     color: white;
   }
-}
-
-.buttonTimer.setup {
-  margin: 10px 0;
 }
