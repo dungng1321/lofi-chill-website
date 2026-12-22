@@ -13,7 +13,7 @@
     font-size: max(16px, 1em);
     color: white;
     background-color: $surface;
-    border: 1px solid gray;
+    border: 1px solid $line;
     border-radius: 12px;
 
     &::placeholder {

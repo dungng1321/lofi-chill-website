@@ -1,4 +1,5 @@
 import { fireEvent, render } from '@testing-library/react';
+import type { Song } from '@lofi/db';
 import { vi } from 'vitest';
 import App from '@/components/App';
 
@@ -19,3 +20,39 @@ export const background = (container: HTMLElement) => {
     .querySelector('video[data-visible="true"]')!
     .getAttribute('src');
 };
+
+/** Title on the cassette */
+export const currentSong = (container: HTMLElement) =>
+  container.querySelector('main strong')!.textContent;
+
+export const makeSong = (id: string, values: Partial<Song> = {}): Song => ({
+  id,
+  title: `Song ${id}`,
+  artist: null,
+  mood: 'chill',
+  src: `/audio/${id}.mp3`,
+  duration: 60,
+  sourceUrl: null,
+  licenseUrl: null,
+  ...values,
+});
+
+/** Answers the GraphQL queries of the app from a list of songs */
+export const mockApi = (songs: Song[]) =>
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (_url: string, { body }: { body: string }) => {
+      const { variables } = JSON.parse(body);
+      const typed = songs.map((song) => ({ __typename: 'Song', ...song }));
+      const data = variables.mood
+        ? { songsByMood: typed.filter(({ mood }) => mood === variables.mood) }
+        : {
+            searchSongs: typed.filter(({ title }) =>
+              title.toLowerCase().includes(variables.text.toLowerCase())
+            ),
+          };
+      return new Response(JSON.stringify({ data }), {
+        headers: { 'content-type': 'application/json' },
+      });
+    })
+  );

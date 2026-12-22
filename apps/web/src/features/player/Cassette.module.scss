@@ -1,0 +1,139 @@
+@use '@/styles/theme' as *;
+
+.cassette {
+  @include mood-color;
+  container-type: inline-size;
+  // As wide as its share of the height allows: its shape is 320 by 204
+  width: min(300px, 100%, 35vh);
+  margin: 0 auto;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// Runs again for every song: the new tape drops into the deck
+.inserted {
+  position: relative;
+  animation: insert 0.35s ease-out;
+}
+
+.body {
+  fill: var(--mood);
+  transition: fill 0.4s;
+}
+
+.paper {
+  fill: $paper;
+}
+
+.tape {
+  fill: #4b2d30;
+}
+
+.hole {
+  fill: $well;
+}
+
+.shade {
+  fill: rgba(0, 0, 0, 0.22);
+}
+
+.reel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 5s linear infinite paused;
+}
+
+.playing .reel {
+  animation-play-state: running;
+}
+
+.label {
+  position: absolute;
+  top: 9.5%;
+  left: 9.5%;
+  right: 9.5%;
+  display: flex;
+  flex-direction: column;
+  color: $ink;
+  font-family: $handwriting;
+  font-size: 5.4cqw;
+  line-height: 1.15;
+
+  strong,
+  span {
+    overflow: hidden;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    font-size: 8cqw;
+  }
+}
+
+@media #{$phone} {
+  .cassette {
+    width: min(250px, 27vh);
+  }
+}
+
+// No room for the tape: only its label is left
+@media #{$short}, #{$tiny} {
+  .cassette {
+    width: 100%;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .label {
+    position: static;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    background-color: $paper;
+
+    strong {
+      font-size: 20px;
+    }
+
+    span {
+      flex: none;
+      max-width: 45%;
+    }
+  }
+}
+
+@media #{$large} {
+  .cassette {
+    width: min(440px, 100%, 35vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inserted,
+  .reel {
+    animation: none;
+  }
+}
+
+@keyframes insert {
+  from {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}

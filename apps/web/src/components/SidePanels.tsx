@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import {
   IconDefinition,
   faBookOpenReader,
+  faHouse,
   faSliders,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -14,11 +15,12 @@ import usePomodoro from '@/features/focus/usePomodoro';
 import useDismiss from '@/hooks/useDismiss';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
-import MoodPanel from './MoodPanel';
+import ScenePanel from './ScenePanel';
+import SoundsPanel from './SoundsPanel';
 import Tip from './Tip';
 import styles from './SidePanels.module.scss';
 
-type Panel = 'mood' | 'focus';
+type Panel = 'sounds' | 'focus' | 'scene';
 
 const buttons: {
   id: Panel;
@@ -26,13 +28,14 @@ const buttons: {
   tip: string;
   icon: IconDefinition;
 }[] = [
-  { id: 'mood', name: 'Mood', tip: 'Mood, scene and noises', icon: faSliders },
+  { id: 'sounds', name: 'Sounds', tip: 'Rain, fire and more', icon: faSliders },
   {
     id: 'focus',
-    name: 'Focus Mode',
+    name: 'Focus',
     tip: 'Timer and to-do list',
     icon: faBookOpenReader,
   },
+  { id: 'scene', name: 'Scene', tip: 'Place and weather', icon: faHouse },
 ];
 
 const SidePanels = () => {
@@ -65,24 +68,24 @@ const SidePanels = () => {
     // The clock is inside too: the tap that wakes the page keeps the panel open
     <div ref={wrapper}>
       {isIdle && <FocusClock {...clockProps()} />}
-      <div className={`${styles.bar} ${openPanel ? styles.open : ''}`}>
+      <div className={styles.bar}>
         {buttons.map(({ id, name, tip, icon }) => (
-          <Tip key={id} text={openPanel ? '' : tip} placement='left'>
+          <Tip key={id} text={openPanel ? '' : tip}>
             <button
-              className={styles.barButton}
-              aria-label={name}
               aria-expanded={openPanel === id}
               onClick={() => setOpenPanel(openPanel === id ? null : id)}
             >
-              <FontAwesomeIcon icon={icon} size='2x' />
+              <FontAwesomeIcon icon={icon} />
+              {name}
             </button>
           </Tip>
         ))}
       </div>
-      {openPanel === 'mood' && <MoodPanel />}
+      {openPanel === 'sounds' && <SoundsPanel />}
       {openPanel === 'focus' && (
         <FocusPanel pomodoro={pomodoro} countdown={countdown} />
       )}
+      {openPanel === 'scene' && <ScenePanel />}
     </div>
   );
 };

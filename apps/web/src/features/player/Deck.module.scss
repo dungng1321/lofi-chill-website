@@ -1,0 +1,84 @@
+@use '@/styles/theme' as *;
+
+.deck {
+  flex: none;
+
+  :global(.MuiSlider-root) {
+    color: $accent;
+  }
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(4px, 1.4vh, 14px);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(2px, 0.8vh, 8px);
+}
+
+// Keys of a tape deck: they stand out, and stay down when pressed
+.key {
+  flex: 0 1 68px;
+  min-width: 44px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  color: inherit;
+  font-size: 1.1em;
+  background-color: $key;
+  box-shadow: 0 4px 0 $well;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+
+  &:active,
+  &.pressed {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 $well;
+  }
+}
+
+.play {
+  flex-basis: 108px;
+  color: $ink;
+  background-color: $accent;
+}
+
+.volume {
+  flex: 1 1 60px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 6px;
+}
+
+@media #{$phone} {
+  .key {
+    flex-basis: 56px;
+  }
+
+  .play {
+    flex-basis: 88px;
+  }
+}
+
+@media #{$large} {
+  .key {
+    flex-basis: 90px;
+    height: 62px;
+  }
+
+  .play {
+    flex-basis: 140px;
+  }
+}

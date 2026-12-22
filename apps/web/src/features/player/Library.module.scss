@@ -1,0 +1,153 @@
+@use '@/styles/theme' as *;
+
+.library {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: clamp(12px, 2.6vh, 28px);
+}
+
+.search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  border-radius: 10px;
+  background-color: $well;
+
+  &:focus-within {
+    outline: 2px solid $accent;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    border: none;
+    outline: none;
+    // Below 16px iPhones zoom in when the field is focused
+    font-size: max(16px, 1em);
+    color: inherit;
+    background: transparent;
+
+    &::placeholder {
+      color: $muted;
+      opacity: 1;
+    }
+  }
+
+  button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    color: inherit;
+    background: transparent;
+  }
+}
+
+.moods {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: clamp(8px, 1.6vh, 14px);
+
+  button {
+    @include mood-color;
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 7px 7px 0 0;
+    color: white;
+    font-family: $handwriting;
+    font-size: 1.4em;
+    line-height: 1;
+    background-color: color-mix(in srgb, var(--mood) 62%, $bg);
+
+    &[aria-pressed='true'] {
+      height: 46px;
+      background-color: var(--mood);
+    }
+  }
+}
+
+.sheet {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($ink, 0.4) transparent;
+  border-radius: 0 0 10px 10px;
+  color: $ink;
+  background-color: $paper;
+
+  p {
+    padding: 12px;
+  }
+}
+
+.songs li {
+  @include mood-color;
+  display: flex;
+  border-radius: 6px;
+
+  button {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content) 3em;
+    align-items: baseline;
+    gap: 14px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: none;
+    text-align: left;
+    color: inherit;
+    background: transparent;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    color: inherit;
+    font-size: 0.8em;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: rgba($ink, 0.1);
+    }
+  }
+
+  &[aria-current='true'] {
+    color: white;
+    background-color: var(--mood);
+  }
+}
+
+.title,
+.artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artist {
+  max-width: 14em;
+  font-size: 0.92em;
+}
+
+.duration {
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

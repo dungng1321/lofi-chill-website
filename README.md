@@ -6,12 +6,14 @@ A quiet little room on the internet, where it can rain all night and nobody is i
 
 **[Come on in →](https://lofi-chill-website.vercel.app)**
 
-![A sunny room with the focus timer and a small to-do list](apps/web/public/assets/imageDemo/demo-room.jpg)
-![Two friends by a campfire, under the stars and a little rain](apps/web/public/assets/imageDemo/demo-camping.jpg)
+![A sunny room, a cassette playing, and the focus timer with a small to-do list](apps/web/public/assets/imageDemo/demo-room.jpg)
+![Two friends by a campfire in the rain, with a sleepy cassette playing](apps/web/public/assets/imageDemo/demo-camping.jpg)
 
 ## 🌙 In the room
 
 - **Music for your mood**: sleepy, jazzy or just chill. Pick one and let it play.
+- **An old cassette deck**: the reels turn while the song plays, with the name of whoever made it on the label.
+- **Looking for something?** Search by song or artist, with or without accents.
 - **Rain on the window**: switch it on whenever the day feels too loud.
 - **Little sounds**: a crackling fire, slow waves, a busy café. Blend your own mix and keep it for another night.
 - **Day, night or by the campfire**: change the view when you need a different sky.

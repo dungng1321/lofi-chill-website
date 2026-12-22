@@ -1,24 +1,23 @@
 import { useState } from 'react';
 import { Provider } from 'react-redux';
+import { Provider as ApiProvider } from 'urql';
 import BackgroundNoise from '@/features/noise/BackgroundNoise';
-import BackgroundVideo from '@/features/scene/BackgroundVideo';
-import RainButton from '@/features/scene/RainButton';
+import { createClient } from '@/features/player/songsApi';
 import { createStore } from '@/store/store';
-import Footer from './Footer';
-import Header from './Header';
-import SidePanels from './SidePanels';
+import Music from './Music';
+import Scene from './Scene';
 
 const App = () => {
   const [store] = useState(createStore);
+  const [client] = useState(createClient);
 
   return (
     <Provider store={store}>
-      <BackgroundVideo />
-      <BackgroundNoise />
-      <Header />
-      <RainButton />
-      <SidePanels />
-      <Footer />
+      <ApiProvider value={client}>
+        <BackgroundNoise />
+        <Scene />
+        <Music />
+      </ApiProvider>
     </Provider>
   );
 };

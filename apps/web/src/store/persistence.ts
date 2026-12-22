@@ -1,5 +1,5 @@
+import { MOODS } from '@lofi/db';
 import { noises, RAIN_ID } from '@/features/noise/noises';
-import { playlists } from '@/features/player/songs';
 import type { RootState } from './store';
 
 const SETTINGS_KEY = 'settings';
@@ -66,8 +66,7 @@ export const loadState = (): Partial<RootState> => {
   if (!isObject(saved)) return state;
 
   const { mood, mode, scene, volume, rain } = saved;
-  const moods = Object.keys(playlists) as (keyof typeof playlists)[];
-  if (isOneOf(mood, moods)) state.mood = { mood };
+  if (isOneOf(mood, [...MOODS])) state.mood = { mood };
   if (isOneOf(mode, ['day', 'night'])) state.mode = { mode };
   if (isOneOf(scene, ['room', 'camping'])) state.scene = { scene };
   if (isVolume(volume)) state.volume = { volume };

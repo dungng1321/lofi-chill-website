@@ -12,8 +12,8 @@ const manifest = (): MetadataRoute.Manifest => ({
   start_url: '/',
   scope: '/',
   display: 'standalone',
-  theme_color: '#000000',
-  background_color: '#000000',
+  theme_color: '#3b2329',
+  background_color: '#3b2329',
   icons: [
     { src: '/logo192.png', type: 'image/png', sizes: '192x192' },
     { src: '/logo512.png', type: 'image/png', sizes: '512x512' },

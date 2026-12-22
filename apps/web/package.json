@@ -9,20 +9,24 @@
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
+    "@lofi/db": "0.1.0",
     "@mui/material": "^9.6.0",
     "@reduxjs/toolkit": "^2.16.0",
+    "gql.tada": "^1.11.7",
+    "graphql": "^16",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",
     "react-redux": "^9.3.2",
-    "react-timer-hook": "^4.0.9"
+    "react-timer-hook": "^4.0.9",
+    "urql": "^5.0.5"
   },
   "scripts": {
     "dev": "next dev -p 3005",
     "build": "next build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "gql.tada generate-output && next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0"
   },
   "devDependencies": {

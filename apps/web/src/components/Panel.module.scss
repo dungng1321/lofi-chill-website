@@ -1,77 +1,62 @@
 @use '@/styles/theme' as *;
 
+// Opens above the buttons of the scene, or below them when stacked
 .panel {
   @include hidden-in-focus-mode;
   position: absolute;
-  z-index: 11;
-  // Attached to the left side of the modifier bar
-  right: calc(76px + env(safe-area-inset-right));
-  top: calc(#{$header-height} + 8px);
-  bottom: calc(#{$footer-height} + 8px);
-  // Centered between header and footer, scrolls when there is no room
-  margin: auto 0;
+  left: 16px;
+  bottom: 72px;
   width: 370px;
-  height: 450px;
-  max-height: calc(100% - #{$header-height} - #{$footer-height} - 16px);
-  padding: 20px 30px;
+  height: 520px;
+  max-height: calc(100% - 88px);
+  padding: 20px 26px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: $line transparent;
-  border-radius: 30px;
+  border-radius: 16px;
   color: $muted;
-  background-color: $overlay;
+  background-color: $bg;
+  box-shadow: 0 10px 40px rgba($well, 0.6);
 
-  h4,
-  h5 {
-    margin: 0;
-    color: white;
-    font-weight: 700;
+  h4 {
+    color: $paper;
+    font-weight: 600;
     font-size: 1em;
   }
-}
 
-@media #{$phone} {
-  .panel {
-    top: calc(#{$header-height} + 56px);
+  @media #{$stacked} {
+    top: calc(100% + 8px);
     left: 12px;
-    right: 12px;
-    width: auto;
-    max-width: 420px;
-    height: auto;
-    max-height: min(480px, 100% - #{$header-height} - #{$footer-height} - 64px);
-    margin: 0 auto auto;
+    bottom: auto;
+    width: min(420px, 100vw - 24px);
+    max-height: calc(100dvh - var(--scene-height) - 20px);
     padding: 16px;
-    border-radius: 24px;
+    outline: 1px solid $line;
   }
-}
 
-@media #{$large} {
-  .panel {
-    right: calc(96px + env(safe-area-inset-right));
+  @media #{$short} {
+    left: 8px;
+    bottom: 58px;
+    max-height: calc(100% - 58px);
+    padding: 14px 18px;
+  }
+
+  @media #{$large} {
     width: 500px;
-    height: 620px;
-    font-size: 21px;
+    height: 720px;
   }
 }
 
 // Only scrolls as a whole on screens too short for its content. Before that,
 // a child that can shrink (like a list) scrolls on its own.
-.fitContent {
+.panel.fitContent {
   display: flex;
   flex-direction: column;
   height: fit-content;
-  max-height: calc(100dvh - #{$header-height} - #{$footer-height} - 16px);
-  padding-top: 16px;
-  padding-bottom: 24px;
 
   > * {
     flex: none;
-  }
-
-  @media #{$phone} {
-    max-height: calc(100dvh - #{$header-height} - #{$footer-height} - 64px);
-    padding-bottom: 20px;
   }
 }

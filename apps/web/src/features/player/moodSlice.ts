@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Mood } from './songs';
+import type { Mood } from '@lofi/db';
 
 const initialState: { mood: Mood } = {
   mood: 'chill',

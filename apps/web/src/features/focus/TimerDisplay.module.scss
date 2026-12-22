@@ -1,3 +1,5 @@
+@use '@/styles/theme' as *;
+
 .separator {
   display: flex;
   flex-direction: column;
@@ -10,7 +12,7 @@
   display: inline-block;
   width: 6px;
   height: 6px;
-  background-color: #404549;
+  background-color: $key;
   border-radius: 6px;
   margin: 5px 0px;
 }

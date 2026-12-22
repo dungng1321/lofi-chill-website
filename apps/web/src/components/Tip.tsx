@@ -34,14 +34,14 @@ const Tip = ({ text, shortcut, placement = 'top', children }: ITipProps) => (
           borderRadius: '10px',
           font: 'inherit',
           fontSize: 13,
-          backgroundColor: '#14141d',
-          border: '1px solid #4e5054',
+          backgroundColor: '#2a181c',
+          border: '1px solid #7a555b',
         },
       },
       arrow: {
         sx: {
-          color: '#14141d',
-          '&::before': { border: '1px solid #4e5054' },
+          color: '#2a181c',
+          '&::before': { border: '1px solid #7a555b' },
         },
       },
     }}

@@ -31,6 +31,7 @@ Only add mp3 files that you may share publicly.
 yarn song seed   # once, to have some songs
 yarn build       # the web app, served by the Worker
 yarn dev:api     # http://localhost:8787
+yarn dev         # the web app with live reload, on http://localhost:3005
 ```
 
 The schema is built from the classes in `src/songs`. After changing them, update
