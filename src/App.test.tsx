@@ -47,11 +47,11 @@ test('switching to a shorter playlist starts from its first song', () => {
   fireEvent.click(next);
   fireEvent.click(next);
   fireEvent.click(next);
-  expect(screen.getByText('Song name: Chilly')).toBeInTheDocument();
+  expect(screen.getByText('Chilly')).toBeInTheDocument();
 
   toggleMoodPanel(container);
   fireEvent.click(screen.getByText('Jazzy'));
-  expect(screen.getByText('Song name: The autumn leaves')).toBeInTheDocument();
+  expect(screen.getByText('The autumn leaves')).toBeInTheDocument();
 });
 
 test('the next song plays when a song ends', () => {
@@ -62,7 +62,7 @@ test('the next song plays when a song ends', () => {
   act(() => {
     fireEvent.ended(music);
   });
-  expect(screen.getByText('Song name: Hot')).toBeInTheDocument();
+  expect(screen.getByText('Hot')).toBeInTheDocument();
   expect(playing.has(music)).toBe(true);
 });
 
@@ -102,14 +102,14 @@ test('settings are remembered after a reload', () => {
 
   const { container } = openApp();
   expect(screen.getByRole('checkbox', { name: 'Night mode' })).toBeChecked();
-  expect(screen.getByText('Song name: Sleep Sleep Sleep')).toBeInTheDocument();
+  expect(screen.getByText('Sleep Sleep Sleep')).toBeInTheDocument();
   expect(noiseAudio(container, 'fireplace').volume).toBeCloseTo(0.25);
 });
 
 test('corrupted settings fall back to the defaults', () => {
   localStorage.setItem('settings', '{"mood":"rock","volume":900,"noise":7}');
   openApp();
-  expect(screen.getByText('Song name: Secrets')).toBeInTheDocument();
+  expect(screen.getByText('Secrets')).toBeInTheDocument();
 });
 
 test('mixes can be applied, saved, reused after a reload and deleted', () => {
@@ -145,11 +145,11 @@ test('keyboard shortcuts work, except while typing', () => {
   fireEvent.keyDown(document.body, { key: ' ' });
   expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
   fireEvent.keyDown(document.body, { key: 'n' });
-  expect(screen.getByText('Song name: Hot')).toBeInTheDocument();
+  expect(screen.getByText('Hot')).toBeInTheDocument();
   fireEvent.keyDown(document.body, { key: 'd' });
   expect(screen.getByRole('checkbox', { name: 'Night mode' })).toBeChecked();
 
   fireEvent.click(container.querySelector('.fa-book-reader')!);
   fireEvent.keyDown(screen.getByPlaceholderText('Enter list'), { key: 'n' });
-  expect(screen.getByText('Song name: Hot')).toBeInTheDocument();
+  expect(screen.getByText('Hot')).toBeInTheDocument();
 });

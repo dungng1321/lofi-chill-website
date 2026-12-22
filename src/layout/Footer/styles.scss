@@ -4,7 +4,8 @@
   left: 0;
   width: 100%;
   height: max(72px + env(safe-area-inset-bottom), 15%);
-  z-index: 10;
+  // Above the panels, for the list of songs
+  z-index: 12;
   display: grid;
   // Equal side columns keep the controls centered whatever the song name is
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -23,19 +24,6 @@
     padding-left: calc(16px + env(safe-area-inset-left));
     padding-right: calc(8px + env(safe-area-inset-right));
     font-size: 14px;
-  }
-
-  .song-name span {
-    display: block;
-    overflow: hidden;
-    color: white;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .controller {
-    display: flex;
-    align-items: center;
   }
 
   .author {

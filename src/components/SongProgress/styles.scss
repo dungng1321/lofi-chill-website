@@ -1,0 +1,25 @@
+// Runs along the top edge of the player bar
+.song-progress {
+  position: absolute;
+  top: 0;
+  left: calc(26px + env(safe-area-inset-left));
+  right: calc(26px + env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 12px;
+  color: white;
+  font-size: clamp(12px, 0.7vw, 18px);
+  font-variant-numeric: tabular-nums;
+
+  .MuiSlider-root {
+    // Comfortable to hit without covering the buttons below
+    padding: 6px 0;
+    color: #f3a952;
+  }
+
+  @media (max-width: 480px) {
+    left: calc(16px + env(safe-area-inset-left));
+    right: calc(16px + env(safe-area-inset-right));
+  }
+}
