@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ISong } from './songs';
-import './Playlist.scss';
+import styles from './Playlist.module.scss';
 
 export interface IPlaylistProps {
   songs: ISong[];
@@ -33,14 +33,14 @@ const Playlist = ({ songs, index, isPlaying, onSelect }: IPlaylistProps) => {
   }, [isOpen]);
 
   return (
-    <div className='song-name' ref={wrapper}>
+    <div className={styles.songName} ref={wrapper}>
       <button
-        className='song-name__current'
+        className={styles.current}
         title='Show songs'
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <i className={`sound-bars ${isPlaying ? 'playing' : ''}`}>
+        <i className={`${styles.soundBars} ${isPlaying ? styles.playing : ''}`}>
           <b></b>
           <b></b>
           <b></b>
@@ -49,7 +49,7 @@ const Playlist = ({ songs, index, isPlaying, onSelect }: IPlaylistProps) => {
         <FontAwesomeIcon icon={isOpen ? faChevronDown : faChevronUp} />
       </button>
       {isOpen && (
-        <ul className='playlist' aria-label='Songs'>
+        <ul className={styles.playlist} aria-label='Songs'>
           {songs.map((song, i) => (
             <li key={song.src}>
               <button

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Panel from '@/components/Panel';
 import TodoList from '@/features/todo/TodoList';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import CountdownTimer from './CountdownTimer';
@@ -6,7 +7,7 @@ import { toggleFocusMode } from './focusModeSlice';
 import Pomodoro from './Pomodoro';
 import { ICountdown } from './useCountdown';
 import { IPomodoro } from './usePomodoro';
-import './FocusPanel.scss';
+import styles from './FocusPanel.module.scss';
 
 export interface IFocusPanelProps {
   pomodoro: IPomodoro;
@@ -22,9 +23,9 @@ const FocusPanel = ({ pomodoro, countdown }: IFocusPanelProps) => {
   );
 
   return (
-    <div className='modifierBox'>
+    <Panel>
       <h4>Focus Mode</h4>
-      <div className='timerTabs'>
+      <div className={styles.timerTabs}>
         <button
           aria-pressed={tab === 'pomodoro'}
           onClick={() => setTab('pomodoro')}
@@ -43,7 +44,7 @@ const FocusPanel = ({ pomodoro, countdown }: IFocusPanelProps) => {
       ) : (
         <CountdownTimer {...countdown} />
       )}
-      <label className='focusSwitch'>
+      <label className={styles.focusSwitch}>
         <input
           type='checkbox'
           checked={enabled}
@@ -53,7 +54,7 @@ const FocusPanel = ({ pomodoro, countdown }: IFocusPanelProps) => {
       </label>
       <h4>To do list</h4>
       <TodoList />
-    </div>
+    </Panel>
   );
 };
 

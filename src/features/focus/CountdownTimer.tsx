@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import TimerButton from './TimerButton';
 import TimerDisplay from './TimerDisplay';
 import { ICountdown } from './useCountdown';
-import './CountdownTimer.scss';
+import styles from './CountdownTimer.module.scss';
 
 const fields = [
   { unit: 'hour', max: 24, seconds: 3600 },
@@ -24,15 +25,15 @@ const CountdownTimer = ({
 
   if (isActive) {
     return (
-      <div className='countdown'>
+      <div className={styles.countdown}>
         <TimerDisplay hours={hours} minutes={minutes} seconds={seconds} />
         <div>
-          <button className='buttonTimer' onClick={cancel}>
+          <TimerButton onClick={cancel}>
             Cancel
-          </button>
-          <button className='buttonTimer' onClick={isRunning ? pause : resume}>
+          </TimerButton>
+          <TimerButton onClick={isRunning ? pause : resume}>
             {isRunning ? 'Pause' : 'Resume'}
-          </button>
+          </TimerButton>
         </div>
       </div>
     );
@@ -44,12 +45,12 @@ const CountdownTimer = ({
   );
 
   return (
-    <div className='countdown'>
-      <div className='input'>
+    <div className={styles.countdown}>
+      <div className={styles.input}>
         {fields.map(({ unit, max }, i) => (
           <label key={unit}>
             <input
-              className='number-input'
+              className={styles.numberInput}
               type='number'
               value={values[i]}
               onChange={(e) =>
@@ -62,9 +63,9 @@ const CountdownTimer = ({
           </label>
         ))}
       </div>
-      <button className='buttonTimer setup' onClick={() => start(total)}>
+      <TimerButton onClick={() => start(total)}>
         Set Timer
-      </button>
+      </TimerButton>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-.separatorContainer {
+.separator {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6,7 +6,7 @@
   margin: 0 0 10px 0px;
 }
 
-.separator {
+.dot {
   display: inline-block;
   width: 6px;
   height: 6px;
@@ -15,7 +15,7 @@
   margin: 5px 0px;
 }
 
-.timerContainer {
+.timer {
   display: flex;
   flex-direction: row;
   align-items: center;

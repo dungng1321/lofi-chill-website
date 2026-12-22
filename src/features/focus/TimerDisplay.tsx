@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import Digit from './Digit';
-import './TimerDisplay.scss';
+import styles from './TimerDisplay.module.scss';
 
 export interface ITimerDisplayProps {
   hours?: number;
@@ -16,13 +16,13 @@ const TimerDisplay = ({ hours, minutes, seconds }: ITimerDisplayProps) => {
   ].filter((part) => part.value !== undefined);
 
   return (
-    <div className='timerContainer'>
+    <div className={styles.timer}>
       {parts.map(({ title, value }, i) => (
         <Fragment key={title}>
           {i > 0 && (
-            <span className='separatorContainer'>
-              <span className='separator' />
-              <span className='separator' />
+            <span className={styles.separator}>
+              <span className={styles.dot} />
+              <span className={styles.dot} />
             </span>
           )}
           <Digit value={value!} title={title} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import './FocusClock.scss';
+import styles from './FocusClock.module.scss';
 
 export interface IFocusClockProps {
   // Seconds left on the running timer, if there is one
@@ -30,8 +30,8 @@ const FocusClock = ({ secondsLeft, label }: IFocusClockProps) => {
   }, []);
 
   return (
-    <div className='focusClock' role='timer'>
-      <span className='focusClock__time'>
+    <div className={styles.clock} role='timer'>
+      <span className={styles.time}>
         {secondsLeft === undefined
           ? `${pad(now.getHours())}:${pad(now.getMinutes())}`
           : formatTimer(secondsLeft)}

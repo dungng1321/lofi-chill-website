@@ -1,0 +1,57 @@
+@use '@/styles/theme' as *;
+
+.panel {
+  @include hidden-in-focus-mode;
+  position: absolute;
+  z-index: 11;
+  // Attached to the left side of the modifier bar
+  right: calc(76px + env(safe-area-inset-right));
+  top: calc(#{$header-height} + 8px);
+  bottom: calc(#{$footer-height} + 8px);
+  // Centered between header and footer, scrolls when there is no room
+  margin: auto 0;
+  width: 370px;
+  height: 450px;
+  max-height: calc(100% - #{$header-height} - #{$footer-height} - 16px);
+  padding: 20px 30px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+  border-radius: 30px;
+  color: $muted;
+  background-color: $overlay;
+
+  h4,
+  h5 {
+    margin: 0;
+    color: white;
+    font-weight: 700;
+    font-size: 1em;
+  }
+}
+
+@media #{$phone} {
+  .panel {
+    top: calc(#{$header-height} + 56px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 420px;
+    height: auto;
+    max-height: min(480px, 100% - #{$header-height} - #{$footer-height} - 64px);
+    margin: 0 auto auto;
+    padding: 16px;
+    border-radius: 24px;
+  }
+}
+
+@media #{$large} {
+  .panel {
+    right: calc(96px + env(safe-area-inset-right));
+    width: 500px;
+    height: 620px;
+    font-size: 21px;
+  }
+}

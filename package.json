@@ -14,7 +14,6 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@mui/material": "^9.6.0",
     "@reduxjs/toolkit": "^2.16.0",
-    "bootstrap": "^5",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",

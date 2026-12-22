@@ -1,3 +1,5 @@
+@use '@/styles/theme' as *;
+
 .countdown {
   display: flex;
   flex-direction: column;
@@ -17,16 +19,16 @@
       color: white;
     }
 
-    .number-input {
+    .numberInput {
       width: 44px;
       height: 36px;
       text-align: center;
       color: white;
-      background-color: #14141d;
+      background-color: $surface;
       border: 1px solid gray;
       border-radius: 5px;
 
-      @media (min-width: 2200px) {
+      @media #{$large} {
         width: 60px;
         height: 46px;
       }

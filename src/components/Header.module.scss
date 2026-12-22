@@ -1,9 +1,12 @@
-.wrap {
+@use '@/styles/theme' as *;
+
+.header {
+  @include hidden-in-focus-mode;
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: max(56px + env(safe-area-inset-top), 10%);
+  height: $header-height;
   z-index: 10;
   background-image: linear-gradient(180deg, rgba(66, 65, 65, 0.8), transparent);
   display: flex;
@@ -18,7 +21,7 @@
     height: auto;
   }
 
-  .nav-menu {
+  .menu {
     display: flex;
     flex: 1;
     justify-content: flex-end;
@@ -32,12 +35,6 @@
       cursor: pointer;
       text-decoration: none;
       color: white;
-
-      img {
-        width: 35px;
-        height: 35px;
-        border-radius: 50%;
-      }
 
       span {
         font-size: clamp(13px, 0.75vw, 20px);
@@ -71,7 +68,7 @@
   }
 }
 
-.fullscreen-btn {
+.fullscreen {
   background-color: transparent;
   border: none;
   color: white;
@@ -82,11 +79,11 @@
 }
 
 @media (max-width: 480px) {
-  .wrap {
+  .header {
     padding-left: calc(5px + env(safe-area-inset-left));
     padding-right: calc(5px + env(safe-area-inset-right));
 
-    .nav-menu {
+    .menu {
       margin: 0;
 
       a {
@@ -105,14 +102,14 @@
   }
 }
 
-@media (min-width: 2200px) {
-  .wrap .nav-menu {
-    .MuiSwitch-root {
+@media #{$large} {
+  .header .menu {
+    :global(.MuiSwitch-root) {
       margin: 8px 18px;
       transform: scale(1.35);
     }
 
-    .fullscreen-btn {
+    .fullscreen {
       font-size: 22px;
     }
   }

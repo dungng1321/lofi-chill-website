@@ -14,7 +14,7 @@ import usePomodoro from '@/features/focus/usePomodoro';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import MoodPanel from './MoodPanel';
-import './SidePanels.scss';
+import styles from './SidePanels.module.scss';
 
 type Panel = 'mood' | 'focus';
 
@@ -50,11 +50,11 @@ const SidePanels = () => {
   return (
     <>
       {isIdle && <FocusClock {...clockProps()} />}
-      <div className={`modifier ${openPanel ?? ''}`}>
+      <div className={`${styles.bar} ${openPanel ? styles.open : ''}`}>
         {buttons.map(({ id, name, icon }) => (
           <button
             key={id}
-            className={`modifier__icon ${openPanel === id ? 'active' : ''}`}
+            className={styles.barButton}
             aria-label={name}
             aria-expanded={openPanel === id}
             onClick={() => setOpenPanel(openPanel === id ? null : id)}

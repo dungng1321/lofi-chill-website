@@ -1,3 +1,5 @@
+@use '@/styles/theme' as *;
+
 .scenes {
   display: flex;
   gap: 12px;
@@ -13,13 +15,13 @@
     border: none;
     border-radius: 12px;
     color: inherit;
-    background-color: #14141d;
+    background-color: $surface;
 
     &[aria-pressed='true'] {
       color: white;
 
       svg {
-        color: #f3a952;
+        color: $accent;
       }
     }
   }

@@ -3,7 +3,7 @@ import { AUTHOR, AUTHOR_GITHUB_LINK } from '@/config';
 import Player from '@/features/player/Player';
 import { playlists } from '@/features/player/songs';
 import { useAppSelector } from '@/store/store';
-import './Footer.scss';
+import styles from './Footer.module.scss';
 
 const Footer = () => {
   const { mood } = useAppSelector((state) => state.mood);
@@ -23,20 +23,20 @@ const Footer = () => {
   };
 
   return (
-    <div className='footer'>
+    <div className={styles.footer}>
       <Player
         songs={songs}
         index={index}
         selectSong={selectSong}
         skipSong={skipSong}
       />
-      <div className='author'>
+      <div className={styles.author}>
         Made by:
         <a
           href={AUTHOR_GITHUB_LINK}
           target='_blank'
           rel='noopener noreferrer'
-          className='author-name'
+          className={styles.authorName}
         >
           {AUTHOR}
         </a>

@@ -1,5 +1,7 @@
+@use '@/styles/theme' as *;
+
 // Runs along the top edge of the player bar
-.song-progress {
+.songProgress {
   position: absolute;
   top: 0;
   left: calc(26px + env(safe-area-inset-left));
@@ -12,10 +14,10 @@
   font-size: clamp(12px, 0.7vw, 18px);
   font-variant-numeric: tabular-nums;
 
-  .MuiSlider-root {
+  :global(.MuiSlider-root) {
     // Comfortable to hit without covering the buttons below
     padding: 6px 0;
-    color: #f3a952;
+    color: $accent;
   }
 
   @media (max-width: 480px) {

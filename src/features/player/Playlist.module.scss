@@ -1,4 +1,6 @@
-.song-name {
+@use '@/styles/theme' as *;
+
+.songName {
   min-width: 0;
 
   button {
@@ -7,7 +9,7 @@
     background: transparent;
   }
 
-  .song-name__current {
+  .current {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -23,7 +25,7 @@
   }
 }
 
-.sound-bars {
+.soundBars {
   flex: none;
   display: flex;
   align-items: flex-end;
@@ -33,7 +35,7 @@
   b {
     width: 3px;
     height: 100%;
-    background-color: #f3a952;
+    background-color: $accent;
     transform: scaleY(0.2);
     transform-origin: bottom;
   }
@@ -85,11 +87,11 @@
     border-radius: 10px;
 
     &:hover {
-      background-color: #14141d;
+      background-color: $surface;
     }
 
     &[aria-current='true'] {
-      color: #f3a952;
+      color: $accent;
     }
   }
 }

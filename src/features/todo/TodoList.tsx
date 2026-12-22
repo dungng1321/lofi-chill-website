@@ -2,7 +2,7 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { FormEvent, useState } from "react";
 import { addTodo, removeTodo, toggleTodo } from './todoSlice';
-import './TodoList.scss';
+import styles from './TodoList.module.scss';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 
 const TodoList = () => {
@@ -20,8 +20,8 @@ const TodoList = () => {
   };
 
   return (
-    <div className='todoList'>
-      <form className='todoList__form' onSubmit={submitHandler}>
+    <div className={styles.todos}>
+      <form className={styles.form} onSubmit={submitHandler}>
         <input
           id='inputList'
           type='text'
@@ -33,13 +33,13 @@ const TodoList = () => {
         <button type='submit'>Add</button>
       </form>
       {isDuplicate && (
-        <p className='todoList__error' role='alert'>
+        <p className={styles.error} role='alert'>
           This note is already added
         </p>
       )}
       {todos.length > 0 ? (
         <>
-          <ul className='todoList__items'>
+          <ul className={styles.items}>
             {todos.map(({ name, complete }) => (
               <li key={name}>
                 <label>
@@ -59,12 +59,12 @@ const TodoList = () => {
               </li>
             ))}
           </ul>
-          <p className='todoList__count'>
+          <p className={styles.count}>
             {doneCount} of {todos.length} done
           </p>
         </>
       ) : (
-        <p className='todoList__count'>Nothing to do yet</p>
+        <p className={styles.count}>Nothing to do yet</p>
       )}
     </div>
   );

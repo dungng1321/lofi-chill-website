@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAppSelector } from '@/store/store';
-import './BackgroundVideo.scss';
+import styles from './BackgroundVideo.module.scss';
 
 const videos = {
   'night-clear': '/assets/video/Night-clear.mp4',
@@ -37,7 +37,7 @@ const BackgroundVideo = () => {
         <video
           key={id}
           data-visible={id === visible}
-          className={id === visible ? 'videoIn' : 'videoOut'}
+          className={id === visible ? styles.visible : styles.hidden}
           src={videos[id]}
           onCanPlay={() =>
             setReady((ids) => (ids.includes(id) ? ids : [...ids, id]))

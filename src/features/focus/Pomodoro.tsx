@@ -1,6 +1,7 @@
+import TimerButton from './TimerButton';
 import TimerDisplay from './TimerDisplay';
 import { IPomodoro } from './usePomodoro';
-import './Pomodoro.scss';
+import styles from './Pomodoro.module.scss';
 
 const Pomodoro = ({
   phase,
@@ -13,8 +14,8 @@ const Pomodoro = ({
   skipBreak,
 }: IPomodoro) => {
   return (
-    <div className='pomodoro'>
-      <p className='pomodoro__phase'>
+    <div className={styles.pomodoro}>
+      <p className={styles.phase}>
         {phase === 'focus' ? 'Time to focus' : 'Take a break'}
       </p>
       <TimerDisplay
@@ -22,16 +23,16 @@ const Pomodoro = ({
         seconds={secondsLeft % 60}
       />
       <div>
-        <button className='buttonTimer' onClick={isRunning ? pause : start}>
+        <TimerButton onClick={isRunning ? pause : start}>
           {isRunning ? 'Pause' : 'Start'}
-        </button>
-        <button className='buttonTimer' onClick={reset}>
+        </TimerButton>
+        <TimerButton onClick={reset}>
           Reset
-        </button>
+        </TimerButton>
         {phase === 'break' && (
-          <button className='buttonTimer' onClick={skipBreak}>
+          <TimerButton onClick={skipBreak}>
             Skip break
-          </button>
+          </TimerButton>
         )}
       </div>
       <p>Sessions today: {sessions}</p>

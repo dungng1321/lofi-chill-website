@@ -1,6 +1,24 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
   height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font: 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    'Noto Sans', 'Liberation Sans', Arial, sans-serif;
+  color: white;
+  background-color: black;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* The whole app is a single screen: pin it to the visible viewport */
@@ -10,51 +28,39 @@ body {
   overflow: hidden;
 }
 
-body {
-  overflow: hidden;
-  /* // Disable Text Selection */
-  user-select: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-}
-
-:root,
-body,
-html {
-  background-color: black;
-  box-sizing: border-box;
-}
-
-div,
-h1,
-h2,
-h3,
 h4,
 h5,
-h6,
-header,
-html,
-i,
-img,
-label,
-li,
-nav,
 p,
-small,
-span,
 ul {
   margin: 0;
-  padding: 0;
-  border: 0;
-  outline: none;
-  font-size: 100%;
-  vertical-align: baseline;
-  background: transparent;
-  /* text-decoration: none; */
 }
 
-body {
-  font-family: Arial, sans-serif;
+h4,
+h5 {
+  line-height: 1.2;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  margin: 0;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+img,
+svg {
+  vertical-align: middle;
 }

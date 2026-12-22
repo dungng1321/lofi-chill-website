@@ -1,4 +1,4 @@
-.videoIn {
+.visible {
   z-index: 1;
   object-fit: cover;
   position: absolute;
@@ -10,7 +10,7 @@
   transition: opacity 1s;
 }
 
-.videoOut {
+.hidden {
   z-index: 1;
   object-fit: cover;
   position: absolute;

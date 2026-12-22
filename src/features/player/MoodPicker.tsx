@@ -13,7 +13,7 @@ import { useAppDispatch, useAppSelector } from '@/store/store';
 import { changeMood } from './moodSlice';
 import { Mood } from './songs';
 import { changeVolume } from './volumeSlice';
-import './MoodPicker.scss';
+import styles from './MoodPicker.module.scss';
 
 const moods: { id: Mood; name: string; icon: IconDefinition }[] = [
   { id: 'sleep', name: 'Sleep', icon: faMoon },
@@ -28,24 +28,24 @@ const MoodPicker = () => {
 
   return (
     <>
-      <div className='options'>
+      <div className={styles.options}>
         {moods.map(({ id, name, icon }) => (
           <button
             key={id}
             aria-pressed={mood === id}
             onClick={() => dispatch(changeMood(id))}
-            className={`item ${mood === id ? 'active' : ''}`}
+            className={styles.item}
           >
             <FontAwesomeIcon icon={icon} size='2x' />
             <span>{name}</span>
           </button>
         ))}
       </div>
-      <div className='volume'>
+      <div className={styles.volume}>
         <Stack spacing={2} direction='row' sx={{ mb: 1, alignItems: 'center' }}>
           <FontAwesomeIcon icon={faVolumeLow} size='lg' />
           <Slider
-            className='volume-slider'
+            className={styles.volumeSlider}
             aria-label='Volume'
             value={volume}
             onChange={(_, value) => dispatch(changeVolume(value as number))}
