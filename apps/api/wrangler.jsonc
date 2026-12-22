@@ -1,0 +1,40 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "lofi-chill",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // NestJS needs decorator metadata, which wrangler's bundler does not emit
+  "build": {
+    "command": "swc src --out-dir dist --strip-leading-paths --delete-dir-on-start",
+    "watch_dir": "src",
+  },
+  "assets": {
+    "directory": "../web/out",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/audio/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lofi",
+      "migrations_dir": "../../packages/db/migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "MUSIC", "bucket_name": "lofi-music" }],
+  "observability": { "enabled": true },
+  "alias": {
+    // Wrangler picks the browser version of this package, which is a stub
+    "@nestjs/graphql": "../../node_modules/@nestjs/graphql/dist/index.js",
+    // Optional parts of NestJS that this app does not use
+    "@apollo/gateway": "./src/unused.js",
+    "@apollo/subgraph": "./src/unused.js",
+    "@as-integrations/fastify": "./src/unused.js",
+    "@nestjs/microservices": "./src/unused.js",
+    "@nestjs/microservices/microservices-module.js": "./src/unused.js",
+    "@nestjs/websockets/socket-module.js": "./src/unused.js",
+    "class-transformer": "./src/unused.js",
+    "class-validator": "./src/unused.js",
+    "ts-morph": "./src/unused.js",
+  },
+}

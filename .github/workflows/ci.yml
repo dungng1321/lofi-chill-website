@@ -29,3 +29,5 @@ jobs:
       - run: yarn typecheck
       - run: yarn test
       - run: yarn build
+      # Bundles the Worker with the web app, without publishing it
+      - run: yarn workspace @lofi/api wrangler deploy --dry-run

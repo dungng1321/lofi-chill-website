@@ -36,10 +36,20 @@ copyright handling).
 - `apps/api`: the NestJS Worker and the `song:add` command.
 - `packages/db`: D1 migrations, the `Song` type and the search text rules.
 
+## Later decisions (owner, same day)
+
+- Look: the "cassette" mockup. The scene sits in a window beside a cassette
+  deck, mood tabs and the song list; on phones they stack.
+- The API is GraphQL (`@nestjs/graphql` with Apollo) at `/api/graphql`, with
+  the two queries below.
+- Songs can also come from Jamendo (Creative Commons). Only the details and the
+  stream link are saved, and the web links back to each song's page. If such a
+  song cannot be played, the player moves on to the next one.
+
 ## Behaviour
 
-- `GET /api/songs?mood=chill`: songs of a mood, oldest first, at most 500.
-- `GET /api/songs?q=text`: at most 50 matches from every mood. Each word
+- `songsByMood(mood)`: songs of a mood, oldest first, at most 500.
+- `searchSongs(text)`: at most 50 matches from every mood. Each word
   matches the start of a word in the title or artist.
 - `GET /audio/<file>`: streams from R2 with range requests, which iPhones and
   seeking need. It bypasses NestJS to save CPU time (10 ms per request on the
