@@ -1,22 +1,23 @@
 import { act, renderHook } from '@testing-library/react';
 import usePomodoro from './usePomodoro';
 import { playChime } from './chime';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-jest.mock('./chime', () => ({
-  playChime: jest.fn(),
-  unlockChime: jest.fn(),
+vi.mock('./chime', () => ({
+  playChime: vi.fn(),
+  unlockChime: vi.fn(),
 }));
 
 const MINUTE = 60 * 1000;
-const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
+const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 
 beforeEach(() => {
   localStorage.clear();
-  jest.useFakeTimers();
-  jest.setSystemTime(new Date(2026, 0, 15, 10));
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026, 0, 15, 10));
 });
 
-afterEach(() => jest.useRealTimers());
+afterEach(() => vi.useRealTimers());
 
 test('a focus session counts, chimes and starts the break', () => {
   const { result } = renderHook(() => usePomodoro());
@@ -65,6 +66,6 @@ test('sessions are remembered for the day only', () => {
   first.unmount();
   expect(renderHook(() => usePomodoro()).result.current.sessions).toBe(1);
 
-  jest.setSystemTime(new Date(2026, 0, 16, 10));
+  vi.setSystemTime(new Date(2026, 0, 16, 10));
   expect(renderHook(() => usePomodoro()).result.current.sessions).toBe(0);
 });

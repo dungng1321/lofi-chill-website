@@ -1,6 +1,6 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { openApp } from 'test/utils';
+import { beforeEach, expect, test, vi } from 'vitest';
 
 const noiseAudio = (container: HTMLElement, file: string) =>
   container.querySelector(`audio[src*="${file}"]`) as HTMLAudioElement;
@@ -16,20 +16,18 @@ let playing: Set<HTMLMediaElement>;
 beforeEach(() => {
   localStorage.clear();
   playing = new Set();
-  jest
+  vi
     .spyOn(HTMLMediaElement.prototype, 'play')
     .mockImplementation(function (this: HTMLMediaElement) {
       playing.add(this);
       return Promise.resolve();
     });
-  jest
+  vi
     .spyOn(HTMLMediaElement.prototype, 'pause')
     .mockImplementation(function (this: HTMLMediaElement) {
       playing.delete(this);
     });
 });
-
-afterEach(() => jest.restoreAllMocks());
 
 test('switching to a shorter playlist starts from its first song', () => {
   const { container } = openApp();
