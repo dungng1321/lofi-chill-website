@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { APP_DESCRIPTION, APP_NAME } from '@/config';
 
+// Needed for the static export
+export const dynamic = 'force-static';
+
 const manifest = (): MetadataRoute.Manifest => ({
   id: '/',
   name: APP_NAME,

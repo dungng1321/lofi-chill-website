@@ -6,3 +6,5 @@ public
 yarn.lock
 next-env.d.ts
 CODE_OF_CONDUCT.md
+dist
+.wrangler

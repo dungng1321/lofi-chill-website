@@ -1,4 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": null,
+  "buildCommand": "yarn build",
+  "outputDirectory": "apps/web/out"
 }
