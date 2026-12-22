@@ -20,21 +20,22 @@ const Footer = () => {
   const [current, setCurrent] = useState({ mood: moodMode, index: 0 });
   const index = current.mood === moodMode ? current.index : 0;
 
+  const selectSong = (newIndex: number) => {
+    setCurrent({ mood: moodMode, index: newIndex });
+  };
+
   const skipSong = (step: 1 | -1) => {
-    setCurrent({
-      mood: moodMode,
-      index: (index + step + songs.length) % songs.length,
-    });
+    selectSong((index + step + songs.length) % songs.length);
   };
 
   return (
     <div className='footer'>
-      <div className='song-name'>
-        <span>Song name: {songs[index].name}</span>
-      </div>
-      <div className='controller'>
-        <Player song={songs[index]} skipSong={skipSong} />
-      </div>
+      <Player
+        songs={songs}
+        index={index}
+        selectSong={selectSong}
+        skipSong={skipSong}
+      />
       <div className='author'>
         Made by:
         <a

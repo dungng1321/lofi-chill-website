@@ -1,0 +1,95 @@
+.song-name {
+  position: relative;
+  min-width: 0;
+
+  button {
+    border: none;
+    color: white;
+    background: transparent;
+  }
+
+  .song-name__current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0;
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+.sound-bars {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+
+  b {
+    width: 3px;
+    height: 100%;
+    background-color: #f3a952;
+    transform: scaleY(0.2);
+    transform-origin: bottom;
+  }
+
+  &.playing b {
+    animation: soundBar 0.9s ease-in-out infinite alternate;
+
+    &:nth-child(2) {
+      animation-duration: 0.6s;
+    }
+
+    &:nth-child(3) {
+      animation-duration: 0.75s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.playing b {
+      animation: none;
+      transform: scaleY(0.7);
+    }
+  }
+}
+
+@keyframes soundBar {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.playlist {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  min-width: 200px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  list-style: none;
+  border-radius: 16px;
+  background-color: rgba(0, 0, 0, 0.9);
+
+  button {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    text-align: left;
+    border-radius: 10px;
+
+    &:hover {
+      background-color: #14141d;
+    }
+
+    &[aria-current='true'] {
+      color: #f3a952;
+    }
+  }
+}
