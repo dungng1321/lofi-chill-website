@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faExpand } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { AUTHOR_GITHUB_LINK } from '@/config';
+import { AUTHOR, AUTHOR_GITHUB_LINK } from '@/config';
 import DayNightSwitch from '@/features/scene/DayNightSwitch';
 import { toggleDayNight } from '@/features/scene/modeSlice';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
+import Tip from './Tip';
 import styles from './Header.module.scss';
 
 const Header = () => {
@@ -33,28 +34,32 @@ const Header = () => {
         <img src='/assets/icons/lofi-logo.gif' alt='' />
       </Link>
       <div className={styles.menu}>
-        <a
-          target='_blank'
-          rel='noreferrer'
-          href={AUTHOR_GITHUB_LINK}
-          aria-label='GitHub'
-        >
-          <FontAwesomeIcon icon={faGithub} />
-          <span>GitHub</span>
-        </a>
+        <Tip text={`${AUTHOR} on GitHub`} placement='bottom'>
+          <a
+            target='_blank'
+            rel='noreferrer'
+            href={AUTHOR_GITHUB_LINK}
+            aria-label='GitHub'
+          >
+            <FontAwesomeIcon icon={faGithub} />
+            <span>GitHub</span>
+          </a>
+        </Tip>
         <DayNightSwitch
           mode={isCamping ? 'night' : mode}
           onChange={daynightHandler}
           disabled={isCamping}
         />
 
-        <button
-          onClick={fullscreenHandler}
-          className={styles.fullscreen}
-          aria-label='Full screen'
-        >
-          <FontAwesomeIcon icon={faExpand} size='lg' />
-        </button>
+        <Tip text='Full screen' placement='bottom'>
+          <button
+            onClick={fullscreenHandler}
+            className={styles.fullscreen}
+            aria-label='Full screen'
+          >
+            <FontAwesomeIcon icon={faExpand} size='lg' />
+          </button>
+        </Tip>
       </div>
     </nav>
   );

@@ -152,3 +152,11 @@ test('a press outside or Escape closes the panel, a press inside does not', () =
   fireEvent.keyDown(document.body, { key: 'Escape' });
   expect(input()).toBeNull();
 });
+
+test('controls explain themselves on hover', async () => {
+  openApp();
+  fireEvent.mouseOver(screen.getByRole('button', { name: 'Next song' }));
+  const tooltip = await screen.findByRole('tooltip');
+  expect(tooltip).toHaveTextContent('Next song');
+  expect(within(tooltip).getByText('N')).toBeInTheDocument();
+});

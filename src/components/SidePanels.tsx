@@ -15,13 +15,24 @@ import useDismiss from '@/hooks/useDismiss';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import MoodPanel from './MoodPanel';
+import Tip from './Tip';
 import styles from './SidePanels.module.scss';
 
 type Panel = 'mood' | 'focus';
 
-const buttons: { id: Panel; name: string; icon: IconDefinition }[] = [
-  { id: 'mood', name: 'Mood', icon: faSliders },
-  { id: 'focus', name: 'Focus Mode', icon: faBookOpenReader },
+const buttons: {
+  id: Panel;
+  name: string;
+  tip: string;
+  icon: IconDefinition;
+}[] = [
+  { id: 'mood', name: 'Mood', tip: 'Mood, scene and noises', icon: faSliders },
+  {
+    id: 'focus',
+    name: 'Focus Mode',
+    tip: 'Timer and to-do list',
+    icon: faBookOpenReader,
+  },
 ];
 
 const SidePanels = () => {
@@ -55,16 +66,17 @@ const SidePanels = () => {
     <div ref={wrapper}>
       {isIdle && <FocusClock {...clockProps()} />}
       <div className={`${styles.bar} ${openPanel ? styles.open : ''}`}>
-        {buttons.map(({ id, name, icon }) => (
-          <button
-            key={id}
-            className={styles.barButton}
-            aria-label={name}
-            aria-expanded={openPanel === id}
-            onClick={() => setOpenPanel(openPanel === id ? null : id)}
-          >
-            <FontAwesomeIcon icon={icon} size='2x' />
-          </button>
+        {buttons.map(({ id, name, tip, icon }) => (
+          <Tip key={id} text={openPanel ? '' : tip} placement='left'>
+            <button
+              className={styles.barButton}
+              aria-label={name}
+              aria-expanded={openPanel === id}
+              onClick={() => setOpenPanel(openPanel === id ? null : id)}
+            >
+              <FontAwesomeIcon icon={icon} size='2x' />
+            </button>
+          </Tip>
         ))}
       </div>
       {openPanel === 'mood' && <MoodPanel />}

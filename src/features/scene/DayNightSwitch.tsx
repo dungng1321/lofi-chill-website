@@ -1,6 +1,7 @@
 import { styled } from '@mui/material/styles';
 import Switch from '@mui/material/Switch';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import Tip from '@/components/Tip';
 import { Mode } from './modeSlice';
 
 export interface IDayNightSwitchProps {
@@ -60,21 +61,33 @@ const MaterialUISwitch = styled(Switch, {
 
 const DayNightSwitch = ({ mode, onChange, disabled }: IDayNightSwitchProps) => {
   return (
-    <FormControlLabel
-      control={
-        <MaterialUISwitch
-          sx={{ m: 1 }}
-          mode={mode}
-          checked={mode === 'night'}
-          onChange={onChange}
-          disabled={disabled}
-          slotProps={{
-            input: { 'aria-label': 'Night mode', title: 'Day/night (D)' },
-          }}
-        />
+    <Tip
+      text={
+        disabled
+          ? 'Always night at the campsite'
+          : mode === 'night'
+            ? 'Switch to day'
+            : 'Switch to night'
       }
-      label={''}
-    />
+      shortcut={disabled ? undefined : 'D'}
+      placement='bottom'
+    >
+      <FormControlLabel
+        control={
+          <MaterialUISwitch
+            sx={{ m: 1 }}
+            mode={mode}
+            checked={mode === 'night'}
+            onChange={onChange}
+            disabled={disabled}
+            slotProps={{
+              input: { 'aria-label': 'Night mode' },
+            }}
+          />
+        }
+        label={''}
+      />
+    </Tip>
   );
 };
 

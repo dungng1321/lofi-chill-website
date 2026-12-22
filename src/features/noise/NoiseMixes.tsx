@@ -5,6 +5,7 @@ import { defaultMixes, IMix, noises, RAIN_ID } from './noises';
 import { removeMix, saveMix } from './mixSlice';
 import { setNoiseVolumes } from './noiseSlice';
 import { changeRainVolume } from '@/features/scene/rainSlice';
+import Tip from '@/components/Tip';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import styles from './NoiseMixes.module.scss';
 
@@ -64,13 +65,15 @@ const NoiseMixes = () => {
             >
               {mix.name}
             </button>
-            <button
-              className={styles.remove}
-              aria-label={`Delete mix ${mix.name}`}
-              onClick={() => dispatch(removeMix(mix.name))}
-            >
-              <FontAwesomeIcon icon={faXmark} />
-            </button>
+            <Tip text='Delete mix'>
+              <button
+                className={styles.remove}
+                aria-label={`Delete mix ${mix.name}`}
+                onClick={() => dispatch(removeMix(mix.name))}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
+            </Tip>
           </span>
         ))}
       </div>
