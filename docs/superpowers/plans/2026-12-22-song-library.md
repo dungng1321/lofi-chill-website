@@ -10,9 +10,8 @@ request targets `develop` and must pass format, lint, typecheck, tests, build.
 3. **Web.** Load songs from the API with the bundled list as fallback, show
    artists, add search.
 4. **Go live.** Create the D1 database and R2 bucket in the owner's Cloudflare
-   account, import the 11 songs, deploy, check on a phone. The local asset
-   server ignores range requests, which iPhones need for video: if the real one
-   does too, serve the scene videos from R2 like the music.
+   account, import the 11 songs, deploy, check on a phone. Assets ignore range requests, which
+   iPhones need for video, so the Worker adds them (`apps/api/src/media.ts`).
 5. **Clean up**, once Cloudflare is stable: remove Vercel and the mp3 files.
 
 Review focus: accents and `đ` in search; quotes or symbols in a search; slow

@@ -1,3 +1,5 @@
+import { parseRange } from './range.js';
+
 const PREFIX = '/audio/';
 
 // Range requests let the browser seek, and iPhones refuse to play without them
@@ -52,15 +54,4 @@ export const serveAudio = async (
   const file = await bucket.get(key, { range: { offset, length } });
   if (!file) return new Response('Not found', { status: 404 });
   return new Response(file.body, { status, headers });
-};
-
-/** Reads "bytes=0-99", "bytes=100-" and "bytes=-100". Others are ignored. */
-const parseRange = (header: string | null, size: number) => {
-  const match = header?.match(/^bytes=(\d*)-(\d*)$/);
-  if (!match || (!match[1] && !match[2])) return null;
-  const [, first, last] = match;
-  const offset = first ? Number(first) : Math.max(size - Number(last), 0);
-  const end = first && last ? Math.min(Number(last), size - 1) : size - 1;
-  if (offset > end) return 'invalid';
-  return { offset, length: end - offset + 1 };
 };

@@ -36,3 +36,12 @@ yarn dev         # the web app with live reload, on http://localhost:3005
 
 The schema is built from the classes in `src/songs`. After changing them, update
 `schema.graphql` with `yarn workspace @lofi/api test -u`.
+
+## Publish
+
+```sh
+yarn wrangler login   # once, in apps/api
+yarn deploy           # builds the web app, updates the database and publishes
+```
+
+The song commands do not need this: songs added with `--live` show up at once.
