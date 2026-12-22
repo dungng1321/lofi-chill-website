@@ -1,11 +1,9 @@
-import React, { useState } from "react";
-import { Form, Row, Col, Button, ListGroup } from "react-bootstrap";
+import { FormEvent, useState } from "react";
 import {
   listAdd,
   listToggleComplete,
   listRemove,
 } from "../../store/slice/todoListSlice";
-import Message from "../Message";
 import "./styles.scss";
 import { RootState, useAppDispatch, useAppSelector } from "../../store/store";
 
@@ -15,87 +13,61 @@ const TodoList = () => {
 
   const data = useAppSelector((state: RootState) => state.todoList);
   const { todoList, repeat } = data;
+  const doneCount = todoList.filter(({ complete }) => complete).length;
 
-  const submitHandler = (e: any) => {
+  const submitHandler = (e: FormEvent) => {
     e.preventDefault();
-    dispatch(listAdd({ name: list, complete: false }));
+    if (!list.trim()) return;
+    dispatch(listAdd({ name: list.trim(), complete: false }));
     setList("");
-  };
-
-  const handleDelete = (item: any) => {
-    dispatch(listRemove(item));
-  };
-
-  const handleToggleComplete = (item: any) => {
-    dispatch(listToggleComplete(item));
   };
 
   return (
     <div className='todoList'>
-      <Form className='my-2' onSubmit={submitHandler}>
-        <Form.Group controlId='inputList'>
-          <Row className='g-2'>
-            <Col>
-              <Form.Control
-                type='text'
-                value={list}
-                onChange={(e) => setList(e.target.value)}
-                placeholder='Enter list'
-                required
-              />
-            </Col>
-            <Col xs='auto'>
-              <Button type='submit'>Add</Button>
-            </Col>
-          </Row>
-        </Form.Group>
-      </Form>
+      <form className='todoList__form' onSubmit={submitHandler}>
+        <input
+          id='inputList'
+          type='text'
+          aria-label='New task'
+          value={list}
+          onChange={(e) => setList(e.target.value)}
+          placeholder='Enter list'
+        />
+        <button type='submit'>Add</button>
+      </form>
+      {repeat && (
+        <p className='todoList__error' role='alert'>
+          This note is already added
+        </p>
+      )}
       {todoList.length > 0 ? (
         <>
-          {repeat && (
-            <Message variant='danger'>This note is already added</Message>
-          )}
-          <ListGroup className='todolistList'>
-            {todoList.map((listItem: any) => (
-              <ListGroup.Item
-                variant={listItem.complete ? "success" : "primary"}
-                key={listItem.name}
-              >
-                <Row className='g-2 align-items-center'>
-                  <Col className='todolistName'>
-                    - {listItem.name}
-                  </Col>
-                  <Col xs='auto'>
-                    <Button
-                      variant={listItem.complete ? "success" : "danger"} // Update variant
-                      onClick={() => handleToggleComplete(listItem.name)}
-                    >
-                      {listItem.complete ? (
-                        <i className='fas fa-check'></i>
-                      ) : (
-                        <i className='fas fa-eraser'></i>
-                      )}
-                    </Button>
-                  </Col>
-                  <Col xs='auto'>
-                    <Button
-                      variant='dark'
-                      onClick={() => handleDelete(listItem.name)}
-                    >
-                      <i className='fas fa-trash'></i>
-                    </Button>
-                  </Col>
-                </Row>
-              </ListGroup.Item>
+          <ul className='todoList__items'>
+            {todoList.map(({ name, complete }) => (
+              <li key={name}>
+                <label>
+                  <input
+                    type='checkbox'
+                    checked={complete}
+                    onChange={() => dispatch(listToggleComplete(name))}
+                  />
+                  <span>{name}</span>
+                </label>
+                <button
+                  aria-label={`Delete ${name}`}
+                  onClick={() => dispatch(listRemove(name))}
+                >
+                  <i className='fas fa-trash'></i>
+                </button>
+              </li>
             ))}
-          </ListGroup>
+          </ul>
+          <p className='todoList__count'>
+            {doneCount} of {todoList.length} done
+          </p>
         </>
       ) : (
-        <ListGroup>
-          <ListGroup.Item className='text-center'>
-            Nothing to do yet
-          </ListGroup.Item>
-        </ListGroup>
+        <p className='todoList__count'>Nothing to do yet</p>
       )}
     </div>
   );

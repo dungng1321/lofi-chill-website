@@ -1,4 +1,104 @@
-.todolistName {
-  min-width: 0;
-  overflow-wrap: anywhere;
+$surface: #14141d;
+$accent: #f3a952;
+
+.todoList {
+  margin-top: 12px;
+
+  .todoList__form {
+    display: flex;
+    gap: 8px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      // Below 16px iPhones zoom in when the field is focused
+      font-size: max(16px, 1em);
+      color: white;
+      background-color: $surface;
+      border: 1px solid gray;
+      border-radius: 12px;
+
+      &::placeholder {
+        color: #a9adb5;
+      }
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      color: $surface;
+      background-color: $accent;
+    }
+  }
+
+  .todoList__error {
+    margin-top: 8px;
+    color: #ff8a80;
+  }
+
+  .todoList__count {
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .todoList__items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      background-color: $surface;
+    }
+
+    label {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0 10px 12px;
+      color: white;
+      cursor: pointer;
+    }
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    input {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      accent-color: $accent;
+      cursor: pointer;
+
+      &:checked + span {
+        color: #a9adb5;
+        text-decoration: line-through;
+      }
+    }
+
+    button {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border: none;
+      color: inherit;
+      background: transparent;
+
+      &:hover {
+        color: #ff8a80;
+      }
+    }
+  }
 }
