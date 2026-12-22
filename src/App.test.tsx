@@ -111,3 +111,45 @@ test('corrupted settings fall back to the defaults', () => {
   openApp();
   expect(screen.getByText('Song name: Secrets')).toBeInTheDocument();
 });
+
+test('mixes can be applied, saved, reused after a reload and deleted', () => {
+  const first = openApp();
+  toggleMoodPanel(first.container);
+  fireEvent.click(screen.getByRole('button', { name: 'Rainy night' }));
+  expect(noiseAudio(first.container, 'fireplace').volume).toBeCloseTo(0.4);
+  expect(first.container.querySelector('.videoIn source')).toHaveAttribute(
+    'src',
+    expect.stringContaining('rainny')
+  );
+
+  setSlider('Fan', 30);
+  fireEvent.change(screen.getByRole('textbox', { name: 'Mix name' }), {
+    target: { value: 'My mix' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+  fireEvent.click(screen.getByRole('button', { name: 'All off' }));
+  expect(playing.size).toBe(0);
+  first.unmount();
+
+  const { container } = openApp();
+  toggleMoodPanel(container);
+  fireEvent.click(screen.getByRole('button', { name: 'My mix' }));
+  expect(noiseAudio(container, 'fan').volume).toBeCloseTo(0.3);
+  expect(noiseAudio(container, 'rain_city').volume).toBeCloseTo(0.5);
+  fireEvent.click(screen.getByRole('button', { name: 'Delete mix My mix' }));
+  expect(screen.queryByRole('button', { name: 'My mix' })).toBeNull();
+});
+
+test('keyboard shortcuts work, except while typing', () => {
+  const { container } = openApp();
+  fireEvent.keyDown(document.body, { key: ' ' });
+  expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+  fireEvent.keyDown(document.body, { key: 'n' });
+  expect(screen.getByText('Song name: Hot')).toBeInTheDocument();
+  fireEvent.keyDown(document.body, { key: 'd' });
+  expect(screen.getByRole('checkbox', { name: 'Night mode' })).toBeChecked();
+
+  fireEvent.click(container.querySelector('.fa-book-reader')!);
+  fireEvent.keyDown(screen.getByPlaceholderText('Enter list'), { key: 'n' });
+  expect(screen.getByText('Song name: Hot')).toBeInTheDocument();
+});

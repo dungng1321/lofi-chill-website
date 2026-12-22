@@ -19,9 +19,12 @@ const noiseSlice = createSlice({
     ) => {
       state.volumes[action.payload.id] = action.payload.value;
     },
+    setNoiseVolumes: (state, action: PayloadAction<Record<string, number>>) => {
+      state.volumes = action.payload;
+    },
   },
 });
 
-export const { changeNoiseVolume } = noiseSlice.actions;
+export const { changeNoiseVolume, setNoiseVolumes } = noiseSlice.actions;
 
 export default noiseSlice.reducer;

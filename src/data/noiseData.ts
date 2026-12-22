@@ -6,6 +6,7 @@ export interface INoise {
 
 // City rain is not listed here: it also drives the rainy background,
 // so its volume lives in rainSlice.
+export const RAIN_ID = 'city_rain';
 export const RAIN_SRC = './assets/musics/rain_city.mp3';
 
 export const noises: INoise[] = [
@@ -20,4 +21,17 @@ export const noises: INoise[] = [
   { id: 'people', name: 'People', src: './assets/musics/people_talk_inside.mp3' },
   { id: 'river', name: 'River', src: './assets/musics/river.mp3' },
   { id: 'rain_forest', name: 'Rain Forest', src: './assets/musics/rain_forest.mp3' },
+];
+
+export interface IMix {
+  name: string;
+  // Volume (0-100) by noise id, including RAIN_ID; missing noises are off
+  volumes: Record<string, number>;
+}
+
+export const defaultMixes: IMix[] = [
+  { name: 'Rainy night', volumes: { [RAIN_ID]: 50, fireplace: 40 } },
+  { name: 'Beach', volumes: { waves: 60, wind: 20 } },
+  { name: 'Forest', volumes: { forest_night: 50, river: 40 } },
+  { name: 'Café', volumes: { people: 50, city_traffic: 15 } },
 ];

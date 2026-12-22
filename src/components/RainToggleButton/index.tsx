@@ -1,5 +1,6 @@
 import { setRain } from "../../store/slice/rainSlice";
 
+import useShortcut from "../../hooks/useShortcut";
 import "./styles.scss";
 import { RootState, useAppDispatch, useAppSelector } from "../../store/store";
 
@@ -15,9 +16,11 @@ const RainToggleButton = () => {
     );
   };
 
+  useShortcut(["r"], rainButtonHandler);
+
   return (
     <div className='wrapper'>
-      <div className='button' onClick={rainButtonHandler}>
+      <div className='button' title='Rain (R)' onClick={rainButtonHandler}>
         <div className='icon'>
           <i className='fas fa-cloud-rain'></i>
         </div>

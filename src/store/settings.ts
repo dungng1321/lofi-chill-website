@@ -1,4 +1,4 @@
-import { noises } from '../data/noiseData';
+import { IMix, noises, RAIN_ID } from '../data/noiseData';
 
 const KEY = 'settings';
 
@@ -8,10 +8,21 @@ export interface ISettings {
   volume: { volumeValue: number };
   rain: { rainMode: string | undefined; rainValue: number };
   noise: { volumes: Record<string, number> };
+  mix: { saved: IMix[] };
 }
 
 const isVolume = (value: unknown): value is number =>
   typeof value === 'number' && value >= 0 && value <= 100;
+
+const noiseIds = noises.map(({ id }) => id);
+
+const pickVolumes = (saved: any, ids: string[]) => {
+  const volumes: Record<string, number> = {};
+  ids.forEach((id) => {
+    if (isVolume(saved?.[id])) volumes[id] = saved[id];
+  });
+  return volumes;
+};
 
 // Anything missing or invalid is skipped, so the slice default is used instead
 export const loadSettings = (): Partial<ISettings> => {
@@ -34,12 +45,16 @@ export const loadSettings = (): Partial<ISettings> => {
         rainValue: saved.rain,
       };
     }
-    if (saved.noise && typeof saved.noise === 'object') {
-      const volumes: Record<string, number> = {};
-      noises.forEach(({ id }) => {
-        if (isVolume(saved.noise[id])) volumes[id] = saved.noise[id];
-      });
-      settings.noise = { volumes };
+    settings.noise = { volumes: pickVolumes(saved.noise, noiseIds) };
+    if (Array.isArray(saved.mixes)) {
+      settings.mix = {
+        saved: saved.mixes
+          .filter((mix: any) => typeof mix?.name === 'string')
+          .map((mix: any) => ({
+            name: mix.name,
+            volumes: pickVolumes(mix.volumes, [RAIN_ID, ...noiseIds]),
+          })),
+      };
     }
   } catch {
     // Storage is blocked or corrupted: start with the defaults
@@ -57,6 +72,7 @@ export const saveSettings = (state: ISettings) => {
         volume: state.volume.volumeValue,
         rain: state.rain.rainValue,
         noise: state.noise.volumes,
+        mixes: state.mix.saved,
       })
     );
   } catch {

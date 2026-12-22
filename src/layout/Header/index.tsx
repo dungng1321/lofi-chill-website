@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { changeDayNight } from "../../store/slice/modeSlice";
 import "./styles.scss";
 import { Link } from "react-router-dom";
+import useShortcut from "../../hooks/useShortcut";
 import DarkLightSwitch from "../../components/DarkLightSwitch";
 import { CONSTANTS } from "../../constants/constants";
 import { RootState } from "../../store/store";
@@ -20,6 +21,8 @@ const Header = () => {
   const daynightHandler = () => {
     dispatch(changeDayNight());
   };
+
+  useShortcut(["d"], daynightHandler);
 
   const fullscreenHandler = () => {
     if (!fullscreen) {
