@@ -11,6 +11,7 @@ export interface ISettings {
   noise: { volumes: Record<string, number> };
   mix: { saved: IMix[] };
   scene: { scene: Scene };
+  focusMode: { enabled: boolean };
 }
 
 const isVolume = (value: unknown): value is number =>
@@ -41,6 +42,7 @@ export const loadSettings = (): Partial<ISettings> => {
     if (['room', 'camping'].includes(saved.scene)) {
       settings.scene = { scene: saved.scene };
     }
+    settings.focusMode = { enabled: saved.focusMode === true };
     if (isVolume(saved.volume)) {
       settings.volume = { volumeValue: saved.volume };
     }
@@ -79,6 +81,7 @@ export const saveSettings = (state: ISettings) => {
         noise: state.noise.volumes,
         mixes: state.mix.saved,
         scene: state.scene.scene,
+        focusMode: state.focusMode.enabled,
       })
     );
   } catch {

@@ -20,6 +20,7 @@ This project is a lofi music website built using React.js. It provides a soothin
 | `N` / `P` | Next / previous song |
 | `R` | Rain on / off |
 | `D` | Day / night |
+| `F` | Hide the controls when idle, on / off |
 
 ## Installation
 
