@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Rain from './Rain';
 import { useAppSelector } from '@/store/store';
 import styles from './BackgroundVideo.module.scss';
 
@@ -50,6 +51,9 @@ const BackgroundVideo = () => {
           playsInline
         />
       ))}
+      {visible === 'camping' && rainVolume > 0 && (
+        <Rain intensity={rainVolume} />
+      )}
     </>
   );
 };
