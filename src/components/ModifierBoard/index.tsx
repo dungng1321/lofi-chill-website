@@ -6,8 +6,10 @@ import Stack from "@mui/material/Stack";
 import Slider from "@mui/material/Slider";
 import { changeMoodStatus } from "../../store/slice/moodSlice";
 
-import ReactAudioPlayer from "react-audio-player";
-import { changeRainStatus } from "../../store/slice/rainSlice";
+import { setRain } from "../../store/slice/rainSlice";
+import { changeNoiseVolume } from "../../store/slice/noiseSlice";
+import { noises } from "../../data/noiseData";
+import BackgroundNoise from "../BackgroundNoise";
 import { changeVolume } from "../../store/slice/changeVolumeSlice";
 import CountDownTimer from "../CountDownTimer";
 import TodoList from "../TodoList";
@@ -30,6 +32,7 @@ const ModifierBoard = ({
   const moodData = useAppSelector((state: RootState) => state.mood);
   const rainData = useAppSelector((state: RootState) => state.rain);
   const volumeData = useAppSelector((state: RootState) => state.volume);
+  const { volumes } = useAppSelector((state: RootState) => state.noise);
 
   const { rainValue } = rainData;
   const { moodMode } = moodData;
@@ -38,28 +41,15 @@ const ModifierBoard = ({
   const [openMood, setOpenMood] = useState<boolean>(false);
   const [openFocus, setOpenFocus] = useState<boolean>(false);
 
-  const [cityTraffic, setCityTraffic] = useState<number>(0);
-  const [cityRain, setCityRain] = useState<number>(0);
-  const [fireplace, setFireplace] = useState<number>(0);
-  const [snow, setSnow] = useState<number>(0);
-  const [summerStorm, setSummerStorm] = useState<number>(0);
-  const [fan, setFan] = useState<number>(0);
-  const [forestNight, setForestNight] = useState<number>(0);
-  const [wave, setWave] = useState<number>(0);
-  const [wind, setWind] = useState<number>(0);
-  const [people, setPeople] = useState<number>(0);
-  const [river, setRiver] = useState<number>(0);
-  const [rainForest, setRainForest] = useState<number>(0);
-
-  const rainSliderHandler = (e: any) => {
-    const { value } = e.target;
-    if (value > 0) {
-      dispatch(changeRainStatus({ currentStatus: "clear", value: cityRain }));
-    } else if (value === 0) {
-      dispatch(changeRainStatus({ currentStatus: "rain", value: 0 }));
-    }
-    setCityRain(value);
+  const rainSliderHandler = (_: Event, value: number | number[]) => {
+    dispatch(
+      setRain({
+        rainMode: (value as number) > 0 ? "rain" : "clear",
+        rainValue: value,
+      })
+    );
   };
+
   const openFocusHandler = () => {
     setOpenFocus(!openFocus);
     setOpenMood(false);
@@ -80,33 +70,7 @@ const ModifierBoard = ({
 
   return (
     <>
-      {!openMood && (
-        <div>
-          <ReactAudioPlayer
-            preload='auto'
-            autoPlay
-            src='./assets/musics/city_traffic.mp3'
-            loop
-            volume={cityTraffic / 100}
-          />
-
-          <ReactAudioPlayer
-            preload='auto'
-            autoPlay
-            src='./assets/musics/fireplace.mp3'
-            loop
-            volume={fireplace / 100}
-          />
-
-          <ReactAudioPlayer
-            preload='auto'
-            autoPlay
-            src='./assets/musics/rain_city.mp3'
-            loop
-            volume={rainValue / 100}
-          />
-        </div>
-      )}
+      <BackgroundNoise />
       <div
         className={
           `modifier ` + (openMood && "mood ") + (openFocus && " focus ")
@@ -174,185 +138,27 @@ const ModifierBoard = ({
           <h5>Background Noise</h5>
           <div className='backgroundNoise'>
             <div className='noise-option'>
-              <p>City traffic</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/city_traffic.mp3'
-                loop
-                volume={cityTraffic / 100}
-              />
-              <Slider
-                className='slider'
-                value={cityTraffic}
-                onChange={(e: any) => setCityTraffic(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
               <p>City rain</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/rain_city.mp3'
-                loop
-                volume={rainValue / 100}
-              />
               <Slider
                 className='slider'
+                aria-label='City rain'
                 value={rainValue}
                 onChange={rainSliderHandler}
               />
             </div>
-            <div className='noise-option'>
-              <p>Fireplace</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/fireplace.mp3'
-                loop
-                volume={fireplace / 100}
-              />
-              <Slider
-                className='slider'
-                value={fireplace}
-                onChange={(e: any) => setFireplace(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Snow</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/snow.mp3'
-                loop
-                volume={snow / 100}
-              />
-              <Slider
-                className='slider'
-                value={snow}
-                onChange={(e: any) => setSnow(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Summer Storm</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/summer_storm.mp3'
-                loop
-                volume={summerStorm / 100}
-              />
-              <Slider
-                className='slider'
-                value={summerStorm}
-                onChange={(e: any) => setSummerStorm(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Fan</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/fan.mp3'
-                loop
-                volume={fan / 100}
-              />
-              <Slider
-                className='slider'
-                value={fan}
-                onChange={(e: any) => setFan(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Forest Night</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/forest_night.mp3'
-                loop
-                volume={forestNight / 100}
-              />
-              <Slider
-                className='slider'
-                value={forestNight}
-                onChange={(e: any) => setForestNight(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Wave</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/waves.mp3'
-                loop
-                volume={wave / 100}
-              />
-              <Slider
-                className='slider'
-                value={wave}
-                onChange={(e: any) => setWave(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Wind</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/wind.mp3'
-                loop
-                volume={wind / 100}
-              />
-              <Slider
-                className='slider'
-                value={wind}
-                onChange={(e: any) => setWind(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>People</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/people_talk_inside.mp3'
-                loop
-                volume={people / 100}
-              />
-              <Slider
-                className='slider'
-                value={people}
-                onChange={(e: any) => setPeople(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>River</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/river.mp3'
-                loop
-                volume={river / 100}
-              />
-              <Slider
-                className='slider'
-                value={river}
-                onChange={(e: any) => setRiver(e.target.value)}
-              />
-            </div>
-            <div className='noise-option'>
-              <p>Rain Forest</p>
-              <ReactAudioPlayer
-                preload='auto'
-                autoPlay
-                src='./assets/musics/rain_forest.mp3'
-                loop
-                volume={rainForest / 100}
-              />
-              <Slider
-                className='slider'
-                value={rainForest}
-                onChange={(e: any) => setRainForest(e.target.value)}
-              />
-            </div>
+            {noises.map(({ id, name }) => (
+              <div className='noise-option' key={id}>
+                <p>{name}</p>
+                <Slider
+                  className='slider'
+                  aria-label={name}
+                  value={volumes[id] || 0}
+                  onChange={(_, value) =>
+                    dispatch(changeNoiseVolume({ id, value: value as number }))
+                  }
+                />
+              </div>
+            ))}
           </div>
         </div>
       )}
