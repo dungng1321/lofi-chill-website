@@ -20,7 +20,7 @@ const TodoList = () => {
   };
 
   return (
-    <div className={styles.todos}>
+    <>
       <form className={styles.form} onSubmit={submitHandler}>
         <input
           id='inputList'
@@ -66,7 +66,7 @@ const TodoList = () => {
       ) : (
         <p className={styles.count}>Nothing to do yet</p>
       )}
-    </div>
+    </>
   );
 };
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   IconDefinition,
   faBookOpenReader,
@@ -11,6 +11,7 @@ import FocusPanel from '@/features/focus/FocusPanel';
 import useCountdown from '@/features/focus/useCountdown';
 import useIdle from '@/features/focus/useIdle';
 import usePomodoro from '@/features/focus/usePomodoro';
+import useDismiss from '@/hooks/useDismiss';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import MoodPanel from './MoodPanel';
@@ -27,6 +28,8 @@ const SidePanels = () => {
   const dispatch = useAppDispatch();
   const { enabled } = useAppSelector((state) => state.focusMode);
   const [openPanel, setOpenPanel] = useState<Panel | null>(null);
+  const wrapper = useRef<HTMLDivElement>(null);
+  useDismiss(wrapper, openPanel !== null, () => setOpenPanel(null));
   // The timers live here so they keep running when the panel is closed
   const pomodoro = usePomodoro();
   const countdown = useCountdown();
@@ -48,7 +51,8 @@ const SidePanels = () => {
   };
 
   return (
-    <>
+    // The clock is inside too: the tap that wakes the page keeps the panel open
+    <div ref={wrapper}>
       {isIdle && <FocusClock {...clockProps()} />}
       <div className={`${styles.bar} ${openPanel ? styles.open : ''}`}>
         {buttons.map(({ id, name, icon }) => (
@@ -67,7 +71,7 @@ const SidePanels = () => {
       {openPanel === 'focus' && (
         <FocusPanel pomodoro={pomodoro} countdown={countdown} />
       )}
-    </>
+    </div>
   );
 };
 

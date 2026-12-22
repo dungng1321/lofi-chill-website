@@ -9,7 +9,7 @@
 
   .title {
     font-size: 12px;
-    margin-bottom: 5px;
+    margin-bottom: 2px;
   }
 
   .digitContainer {
@@ -21,10 +21,11 @@
       position: relative;
       display: flex;
       flex: 0 1 25%;
-      font-size: 30px;
+      font-size: 26px;
+      line-height: 1.4;
       background-color: #404549;
       border-radius: 5px;
-      padding: 10px 12px;
+      padding: 6px 11px;
       color: white;
       &:first-child {
         margin-right: 2px;
@@ -50,8 +51,7 @@
     margin: 0 3px;
 
     .digitContainer .singleDigit {
-      padding: 8px 9px;
-      font-size: 26px;
+      padding: 6px 9px;
     }
   }
 }

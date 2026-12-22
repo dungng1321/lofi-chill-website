@@ -1,103 +1,111 @@
 @use '@/styles/theme' as *;
 
-.todos {
-  margin-top: 12px;
+.form {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
 
-  .form {
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    // Below 16px iPhones zoom in when the field is focused
+    font-size: max(16px, 1em);
+    color: white;
+    background-color: $surface;
+    border: 1px solid gray;
+    border-radius: 12px;
+
+    &::placeholder {
+      color: $muted;
+    }
+  }
+
+  button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    color: $surface;
+    background-color: $accent;
+  }
+}
+
+.error {
+  margin-top: 8px;
+  color: $danger;
+}
+
+.count {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  // With many tasks only the list scrolls, down to two visible tasks
+  flex: 0 1 auto;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+
+  &:has(li + li) {
+    min-height: 96px;
+  }
+
+  li {
+    flex: none;
     display: flex;
-    gap: 8px;
-
-    input {
-      flex: 1;
-      min-width: 0;
-      padding: 8px 12px;
-      // Below 16px iPhones zoom in when the field is focused
-      font-size: max(16px, 1em);
-      color: white;
-      background-color: $surface;
-      border: 1px solid gray;
-      border-radius: 12px;
-
-      &::placeholder {
-        color: $muted;
-      }
-    }
-
-    button {
-      padding: 8px 16px;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      color: $surface;
-      background-color: $accent;
-    }
+    align-items: center;
+    border-radius: 12px;
+    background-color: $surface;
   }
 
-  .error {
-    margin-top: 8px;
-    color: $danger;
-  }
-
-  .count {
-    margin-top: 12px;
-    text-align: center;
-  }
-
-  .items {
+  label {
+    flex: 1;
+    min-width: 0;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
-    padding: 0;
-    list-style: none;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0 10px 12px;
+    color: white;
+    cursor: pointer;
+  }
 
-    li {
-      display: flex;
-      align-items: center;
-      border-radius: 12px;
-      background-color: $surface;
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: $accent;
+    cursor: pointer;
+
+    &:checked + span {
+      color: $muted;
+      text-decoration: line-through;
     }
+  }
 
-    label {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0 10px 12px;
-      color: white;
-      cursor: pointer;
-    }
+  button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: none;
+    color: inherit;
+    background: transparent;
 
-    span {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    input {
-      flex: none;
-      width: 20px;
-      height: 20px;
-      accent-color: $accent;
-      cursor: pointer;
-
-      &:checked + span {
-        color: $muted;
-        text-decoration: line-through;
-      }
-    }
-
-    button {
-      flex: none;
-      width: 44px;
-      height: 44px;
-      border: none;
-      color: inherit;
-      background: transparent;
-
-      &:hover {
-        color: $danger;
-      }
+    &:hover {
+      color: $danger;
     }
   }
 }

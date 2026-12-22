@@ -136,3 +136,19 @@ test('keyboard shortcuts work, except while typing', () => {
   fireEvent.keyDown(screen.getByPlaceholderText('Enter list'), { key: 'n' });
   expect(screen.getByText('Hot')).toBeInTheDocument();
 });
+
+test('a press outside or Escape closes the panel, a press inside does not', () => {
+  openApp();
+  const button = screen.getByRole('button', { name: 'Focus Mode' });
+  const input = () => screen.queryByPlaceholderText('Enter list');
+
+  fireEvent.click(button);
+  fireEvent.pointerDown(input()!);
+  expect(input()).toBeInTheDocument();
+  fireEvent.pointerDown(document.body);
+  expect(input()).toBeNull();
+
+  fireEvent.click(button);
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+  expect(input()).toBeNull();
+});
