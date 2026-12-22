@@ -1,0 +1,24 @@
+@use '@/styles/theme' as *;
+
+.separator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: flex-end;
+  margin: 0 0 8px;
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: $key;
+  border-radius: 6px;
+  margin: 5px 0px;
+}
+
+.timer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

@@ -1,0 +1,62 @@
+@use '@/styles/theme' as *;
+
+// Opens above the buttons of the scene, or below them when stacked
+.panel {
+  @include hidden-in-focus-mode;
+  position: absolute;
+  left: 16px;
+  bottom: 72px;
+  width: 370px;
+  height: 520px;
+  max-height: calc(100% - 88px);
+  padding: 20px 26px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+  border-radius: 16px;
+  color: $muted;
+  background-color: $bg;
+  box-shadow: 0 10px 40px rgba($well, 0.6);
+
+  h4 {
+    color: $paper;
+    font-weight: 600;
+    font-size: 1em;
+  }
+
+  @media #{$stacked} {
+    top: calc(100% + 8px);
+    left: 12px;
+    bottom: auto;
+    width: min(420px, 100vw - 24px);
+    max-height: calc(100dvh - var(--scene-height) - 20px);
+    padding: 16px;
+    outline: 1px solid $line;
+  }
+
+  @media #{$short} {
+    left: 8px;
+    bottom: 58px;
+    max-height: calc(100% - 58px);
+    padding: 14px 18px;
+  }
+
+  @media #{$large} {
+    width: 500px;
+    height: 720px;
+  }
+}
+
+// Only scrolls as a whole on screens too short for its content. Before that,
+// a child that can shrink (like a list) scrolls on its own.
+.panel.fitContent {
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+
+  > * {
+    flex: none;
+  }
+}

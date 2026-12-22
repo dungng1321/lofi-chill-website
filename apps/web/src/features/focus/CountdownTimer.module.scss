@@ -1,0 +1,37 @@
+@use '@/styles/theme' as *;
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 12px;
+
+  .input {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: white;
+    }
+
+    .numberInput {
+      width: 44px;
+      height: 36px;
+      text-align: center;
+      color: white;
+      background-color: $surface;
+      border: 1px solid $line;
+      border-radius: 5px;
+
+      @media #{$large} {
+        width: 60px;
+        height: 46px;
+      }
+    }
+  }
+}

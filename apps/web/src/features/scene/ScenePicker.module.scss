@@ -1,0 +1,31 @@
+@use '@/styles/theme' as *;
+
+.scenes {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+
+  button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    color: inherit;
+    background-color: $surface;
+
+    &[aria-pressed='true'] {
+      color: $ink;
+      background-color: $accent;
+    }
+
+    &[aria-disabled='true'] {
+      cursor: default;
+      opacity: 0.7;
+    }
+  }
+}

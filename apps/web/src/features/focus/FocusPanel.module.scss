@@ -1,0 +1,35 @@
+@use '@/styles/theme' as *;
+
+.timerTabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+
+  button {
+    flex: 1;
+    padding: 6px;
+    border: none;
+    border-radius: 12px;
+    color: inherit;
+    background-color: $surface;
+
+    &[aria-pressed='true'] {
+      color: $accent;
+    }
+  }
+}
+
+.focusSwitch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: $accent;
+  }
+}

@@ -1,0 +1,32 @@
+type Song {
+  id: ID!
+  title: String!
+
+  """Null when unknown"""
+  artist: String
+  mood: Mood!
+
+  """Where to play it from: a path or a full link"""
+  src: String!
+
+  """In seconds"""
+  duration: Int
+
+  """Page to credit"""
+  sourceUrl: String
+  licenseUrl: String
+}
+
+enum Mood {
+  chill
+  jazzy
+  sleep
+}
+
+type Query {
+  """Songs of a mood, oldest first"""
+  songsByMood(mood: Mood!): [Song!]!
+
+  """Songs of any mood, by the start of words in title or artist"""
+  searchSongs(text: String!): [Song!]!
+}

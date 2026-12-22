@@ -1,0 +1,27 @@
+@use '@/styles/theme' as *;
+
+.sliders {
+  display: flex;
+  flex-direction: column;
+}
+
+.noiseOption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 0;
+
+  p {
+    flex: 0 0 7.5em;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .slider {
+    flex: 1;
+    min-width: 0;
+    // Keep the thumb inside the panel at 0 and 100
+    margin-right: 10px;
+    color: $accent;
+  }
+}

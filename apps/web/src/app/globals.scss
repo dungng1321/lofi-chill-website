@@ -1,0 +1,86 @@
+@use '@/styles/theme' as *;
+
+// Shared by the scene and the music, which fill the page together
+:root {
+  --music-width: clamp(380px, 39vw, 760px);
+  --scene-height: clamp(130px, 27vh, 420px);
+
+  @media #{$short} {
+    --music-width: 56vw;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font:
+    clamp(15px, 0.85vw, 21px) / 1.5 var(--font-body),
+    system-ui,
+    sans-serif;
+  color: $paper;
+  background-color: $bg;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The whole app is a single screen: pin it to the visible viewport */
+#root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+h4,
+h5,
+p,
+ul {
+  margin: 0;
+}
+
+h4,
+h5 {
+  line-height: 1.2;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  margin: 0;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+}

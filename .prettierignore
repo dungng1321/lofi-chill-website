@@ -1,0 +1,13 @@
+.next
+out
+build
+coverage
+public
+yarn.lock
+next-env.d.ts
+CODE_OF_CONDUCT.md
+dist
+.wrangler
+# Generated
+apps/api/schema.graphql
+apps/web/src/graphql-env.d.ts

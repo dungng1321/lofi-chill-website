@@ -1,0 +1,44 @@
+@use '@/styles/theme' as *;
+
+.scene {
+  --gap: clamp(8px, 2.2vh, 28px);
+  position: absolute;
+  // Its panels may cover the music
+  z-index: 1;
+  top: var(--gap);
+  left: calc(var(--gap) + env(safe-area-inset-left));
+  bottom: var(--gap);
+  right: var(--music-width);
+  transition: inset 0.6s;
+
+  @media #{$stacked} {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - var(--scene-height));
+  }
+
+  // Nothing but the scene while the visitor is focusing
+  :global(.focusMode) & {
+    inset: 0;
+  }
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  // Keeps the layers of the videos below the buttons
+  isolation: isolate;
+  border-radius: 18px;
+  background-color: $well;
+  transition: border-radius 0.6s;
+
+  @media #{$stacked} {
+    border-radius: 0;
+  }
+
+  :global(.focusMode) & {
+    border-radius: 0;
+  }
+}

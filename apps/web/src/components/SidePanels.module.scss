@@ -1,0 +1,46 @@
+@use '@/styles/theme' as *;
+
+.bar {
+  @include hidden-in-focus-mode;
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    color: inherit;
+    background-color: $bg;
+
+    &[aria-expanded='true'] {
+      color: $ink;
+      background-color: $accent;
+    }
+  }
+
+  @media #{$stacked} {
+    left: calc(12px + env(safe-area-inset-left));
+    bottom: 12px;
+  }
+
+  @media #{$phone}, #{$short} {
+    gap: 6px;
+
+    button {
+      padding: 0 12px;
+      gap: 7px;
+    }
+  }
+
+  @media #{$short} {
+    left: 8px;
+    bottom: 8px;
+  }
+}

@@ -1,0 +1,49 @@
+@use '@/styles/theme' as *;
+
+.header {
+  @include hidden-in-focus-mode;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  @media #{$stacked} {
+    top: calc(8px + env(safe-area-inset-top));
+    left: calc(12px + env(safe-area-inset-left));
+    right: calc(12px + env(safe-area-inset-right));
+  }
+}
+
+.logo {
+  margin-right: auto;
+
+  img {
+    display: block;
+    width: clamp(84px, 7vw, 180px);
+    height: auto;
+    filter: drop-shadow(0 1px 5px rgba($well, 0.9));
+  }
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  color: $paper;
+  font-size: 1.15em;
+  background-color: $bg;
+}
+
+// Phones and tablets have no use for it, or do not support it
+.fullscreen {
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}

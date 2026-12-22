@@ -1,0 +1,60 @@
+@use '@/styles/theme' as *;
+
+.mixes {
+  margin: 12px 0;
+
+  button {
+    border: none;
+    color: inherit;
+    background-color: $surface;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .button {
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+
+    &[aria-pressed='true'] {
+      color: $accent;
+    }
+  }
+
+  .saved {
+    display: flex;
+    max-width: 100%;
+
+    .button {
+      border-radius: 12px 0 0 12px;
+    }
+  }
+
+  .remove {
+    padding: 8px 12px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 12px;
+      // Below 16px iPhones zoom in when the field is focused
+      font-size: max(16px, 1em);
+      color: white;
+      background-color: $surface;
+      border: 1px solid $line;
+      border-radius: 12px;
+    }
+  }
+}
