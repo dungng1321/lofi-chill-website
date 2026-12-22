@@ -1,8 +1,12 @@
 import './styles.scss';
 
-const Digit = ({ value, title }: any) => {
-  const leftDigit = value >= 10 ? value.toString()[0] : '0';
-  const rightDigit = value >= 10 ? value.toString()[1] : value.toString();
+export interface IDigitProps {
+  value: number;
+  title: string;
+}
+
+const Digit = ({ value, title }: IDigitProps) => {
+  const [leftDigit, rightDigit] = String(value).padStart(2, '0');
   return (
     <div className='containerWrap'>
       <span className='title'>{title}</span>

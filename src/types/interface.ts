@@ -8,7 +8,6 @@ export interface IModifierBoardProps {
   setTimerHandler: (hour: number, minute: number, second: number) => void;
   setTimerStart: (timerStart: boolean) => void;
   timerStart: boolean;
-  restart: any;
 }
 
 export interface ISong {
