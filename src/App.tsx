@@ -1,23 +1,19 @@
+import Footer from 'components/Footer';
+import Header from 'components/Header';
+import SidePanels from 'components/SidePanels';
+import BackgroundNoise from 'features/noise/BackgroundNoise';
+import BackgroundVideo from 'features/scene/BackgroundVideo';
+import RainButton from 'features/scene/RainButton';
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import Header from "./layout/Header";
-
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path='/'
-          element={
-            <>
-              <Header /> <Home />
-            </>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
-  );
-}
+const App = () => (
+  <>
+    <BackgroundVideo />
+    <BackgroundNoise />
+    <Header />
+    <RainButton />
+    <SidePanels />
+    <Footer />
+  </>
+);
 
 export default App;

@@ -1,0 +1,71 @@
+import { FormEvent, useState } from "react";
+import { addTodo, removeTodo, toggleTodo } from './todoSlice';
+import './TodoList.scss';
+import { useAppDispatch, useAppSelector } from 'store/store';
+
+const TodoList = () => {
+  const dispatch = useAppDispatch();
+  const [name, setName] = useState("");
+
+  const { todos, isDuplicate } = useAppSelector((state) => state.todo);
+  const doneCount = todos.filter(({ complete }) => complete).length;
+
+  const submitHandler = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    dispatch(addTodo(name.trim()));
+    setName("");
+  };
+
+  return (
+    <div className='todoList'>
+      <form className='todoList__form' onSubmit={submitHandler}>
+        <input
+          id='inputList'
+          type='text'
+          aria-label='New task'
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder='Enter list'
+        />
+        <button type='submit'>Add</button>
+      </form>
+      {isDuplicate && (
+        <p className='todoList__error' role='alert'>
+          This note is already added
+        </p>
+      )}
+      {todos.length > 0 ? (
+        <>
+          <ul className='todoList__items'>
+            {todos.map(({ name, complete }) => (
+              <li key={name}>
+                <label>
+                  <input
+                    type='checkbox'
+                    checked={complete}
+                    onChange={() => dispatch(toggleTodo(name))}
+                  />
+                  <span>{name}</span>
+                </label>
+                <button
+                  aria-label={`Delete ${name}`}
+                  onClick={() => dispatch(removeTodo(name))}
+                >
+                  <i className='fas fa-trash'></i>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className='todoList__count'>
+            {doneCount} of {todos.length} done
+          </p>
+        </>
+      ) : (
+        <p className='todoList__count'>Nothing to do yet</p>
+      )}
+    </div>
+  );
+};
+
+export default TodoList;

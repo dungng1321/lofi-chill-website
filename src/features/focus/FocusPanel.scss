@@ -1,0 +1,48 @@
+.timerTabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+
+  button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 12px;
+    color: inherit;
+    background-color: #14141d;
+
+    &[aria-pressed='true'] {
+      color: #f3a952;
+    }
+  }
+}
+
+.focusSwitch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: #f3a952;
+  }
+}
+
+// Shared by both timers
+.buttonTimer {
+  margin: 0 5px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  color: #c3c6cc;
+  background-color: #14141d;
+  border: 1px solid gray;
+
+  &:hover {
+    background-color: #f3a952;
+    color: white;
+  }
+}

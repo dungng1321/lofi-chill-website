@@ -1,0 +1,59 @@
+import { AUTHOR_GITHUB_LINK } from 'config';
+import DayNightSwitch from 'features/scene/DayNightSwitch';
+import { toggleDayNight } from 'features/scene/modeSlice';
+import useShortcut from 'hooks/useShortcut';
+import { useAppDispatch, useAppSelector } from 'store/store';
+import './Header.scss';
+
+const Header = () => {
+  const dispatch = useAppDispatch();
+  const { mode } = useAppSelector((state) => state.mode);
+  const { scene } = useAppSelector((state) => state.scene);
+  // It is always night at the campsite
+  const isCamping = scene === "camping";
+
+  const daynightHandler = () => {
+    if (!isCamping) dispatch(toggleDayNight());
+  };
+
+  useShortcut(["d"], daynightHandler);
+
+  const fullscreenHandler = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  };
+
+  return (
+    <nav className='wrap'>
+      <a href='/' className='logo' aria-label='Lofi Chill'>
+        <img src='/assets/icons/lofi-logo.gif' alt='' />
+      </a>
+      <div className='nav-menu'>
+        <a
+          target='_blank'
+          rel='noreferrer'
+          href={AUTHOR_GITHUB_LINK}
+          aria-label='GitHub'
+        >
+          <i className='fab fa-github'></i>
+          <span>GitHub</span>
+        </a>
+        <DayNightSwitch
+          mode={isCamping ? "night" : mode}
+          onChange={daynightHandler}
+          disabled={isCamping}
+        />
+
+        <button
+          onClick={fullscreenHandler}
+          className='fullscreen-btn'
+          aria-label='Full screen'
+        >
+          <i className='fas fa-expand fa-lg'></i>
+        </button>
+      </div>
+    </nav>
+  );
+};
+
+export default Header;
