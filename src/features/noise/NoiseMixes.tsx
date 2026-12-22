@@ -2,8 +2,8 @@ import { FormEvent, useState } from 'react';
 import { defaultMixes, IMix, noises, RAIN_ID } from './noises';
 import { removeMix, saveMix } from './mixSlice';
 import { setNoiseVolumes } from './noiseSlice';
-import { changeRainVolume } from 'features/scene/rainSlice';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { changeRainVolume } from '@/features/scene/rainSlice';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import './NoiseMixes.scss';
 
 const allIds = [RAIN_ID, ...noises.map(({ id }) => id)];

@@ -1,6 +1,6 @@
 import Slider from '@mui/material/Slider';
-import { changeRainVolume } from 'features/scene/rainSlice';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { changeRainVolume } from '@/features/scene/rainSlice';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import { noises } from './noises';
 import { changeNoiseVolume } from './noiseSlice';
 import './NoiseSliders.scss';

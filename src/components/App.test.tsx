@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { openApp } from 'test/utils';
+import { openApp } from '@/test/utils';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 const noiseAudio = (container: HTMLElement, file: string) =>
@@ -82,14 +82,14 @@ test('the rain slider controls the rain sound and background', () => {
 
 test('settings are remembered after a reload', () => {
   const first = openApp();
-  fireEvent.click(screen.getByRole('checkbox', { name: 'Night mode' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Night mode' }));
   toggleMoodPanel(first.container);
   fireEvent.click(screen.getByText('Sleep'));
   setSlider('Fireplace', 25);
   first.unmount();
 
   const { container } = openApp();
-  expect(screen.getByRole('checkbox', { name: 'Night mode' })).toBeChecked();
+  expect(screen.getByRole('switch', { name: 'Night mode' })).toBeChecked();
   expect(screen.getByText('Sleep Sleep Sleep')).toBeInTheDocument();
   expect(noiseAudio(container, 'fireplace').volume).toBeCloseTo(0.25);
 });
@@ -135,7 +135,7 @@ test('keyboard shortcuts work, except while typing', () => {
   fireEvent.keyDown(document.body, { key: 'n' });
   expect(screen.getByText('Hot')).toBeInTheDocument();
   fireEvent.keyDown(document.body, { key: 'd' });
-  expect(screen.getByRole('checkbox', { name: 'Night mode' })).toBeChecked();
+  expect(screen.getByRole('switch', { name: 'Night mode' })).toBeChecked();
 
   fireEvent.click(container.querySelector('.fa-book-reader')!);
   fireEvent.keyDown(screen.getByPlaceholderText('Enter list'), { key: 'n' });

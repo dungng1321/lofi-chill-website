@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import './Player.scss';
-import { useAppSelector } from 'store/store';
-import useShortcut from 'hooks/useShortcut';
+import { useAppSelector } from '@/store/store';
+import useShortcut from '@/hooks/useShortcut';
 import { ISong } from './songs';
 import Playlist from './Playlist';
 import SongProgress from './SongProgress';

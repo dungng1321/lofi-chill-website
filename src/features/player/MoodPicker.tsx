@@ -1,6 +1,6 @@
 import Slider from '@mui/material/Slider';
 import Stack from '@mui/material/Stack';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import { changeMood } from './moodSlice';
 import { Mood } from './songs';
 import { changeVolume } from './volumeSlice';

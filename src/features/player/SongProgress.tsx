@@ -3,7 +3,7 @@ import Slider from '@mui/material/Slider';
 import './SongProgress.scss';
 
 export interface ISongProgressProps {
-  audioElement: RefObject<HTMLAudioElement>;
+  audioElement: RefObject<HTMLAudioElement | null>;
 }
 
 const formatTime = (seconds: number) =>
