@@ -4,6 +4,7 @@ import moodReducer from './slice/moodSlice';
 import modeReducer from './slice/modeSlice';
 import changgeVolumeReducer from './slice/changeVolumeSlice';
 import noiseReducer from './slice/noiseSlice';
+import sceneReducer from './slice/sceneSlice';
 import mixReducer from './slice/mixSlice';
 import { loadSettings, saveSettings } from './settings';
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
     volume: changgeVolumeReducer,
     noise: noiseReducer,
     mix: mixReducer,
+    scene: sceneReducer,
 });
 
 // Starts from the settings saved in this browser and keeps them up to date

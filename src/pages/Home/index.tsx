@@ -16,7 +16,10 @@ const Home = () => {
   const { mode } = daynight;
   const { rainMode } = rain;
 
-  const combineMode = `${mode}-${rainMode}`;
+  const { scene } = useAppSelector((state: RootState) => state.scene);
+
+  // The camping scene has a single video, the room has one per combination
+  const combineMode = scene === "camping" ? scene : `${mode}-${rainMode}`;
 
   const expiryTimestamp = new Date();
   expiryTimestamp.setSeconds(expiryTimestamp.getSeconds() + 0);
@@ -76,6 +79,15 @@ const Home = () => {
       >
         <source src='/assets/video/Day-rainny.mp4' type='video/mp4' />
       </video>
+      {/* Camping: only downloaded when chosen */}
+      {scene === "camping" && (
+        <video className='videoIn videoFadeIn' autoPlay loop muted playsInline>
+          <source
+            src='/assets/video/truckCampBackground.mp4'
+            type='video/mp4'
+          />
+        </video>
+      )}
       <RainToggleButton />
       <ModifierBoard
         seconds={seconds}
