@@ -31,4 +31,5 @@ yarn-error.log*
 # cloudflare
 .wrangler/
 .dev.vars
+.env
 dist/

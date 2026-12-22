@@ -11,14 +11,21 @@
   ],
   "scripts": {
     "dev": "yarn workspace @lofi/web dev",
+    "dev:api": "yarn workspace @lofi/api dev",
     "build": "yarn workspace @lofi/web build",
+    "deploy": "yarn build && yarn workspace @lofi/api deploy",
+    "song": "yarn --silent workspace @lofi/api song",
     "test": "yarn workspaces run test",
     "typecheck": "yarn workspaces run typecheck",
-    "lint": "yarn workspaces run lint",
+    "lint": "yarn workspace @lofi/web lint && eslint apps/api packages --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "prettier": "^3.10.3"
+    "@eslint/js": "^9",
+    "eslint": "^9",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

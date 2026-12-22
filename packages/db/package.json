@@ -1,0 +1,18 @@
+{
+  "name": "@lofi/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./bundled": "./src/bundled.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
+  }
+}

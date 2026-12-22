@@ -8,3 +8,5 @@ next-env.d.ts
 CODE_OF_CONDUCT.md
 dist
 .wrangler
+# Written by the API tests
+apps/api/schema.graphql
