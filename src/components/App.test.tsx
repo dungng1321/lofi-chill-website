@@ -1,5 +1,5 @@
-import { act, fireEvent, screen } from '@testing-library/react';
-import { openApp } from '@/test/utils';
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { background, openApp } from '@/test/utils';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 const noiseAudio = (container: HTMLElement, file: string) =>
@@ -9,7 +9,9 @@ const setSlider = (name: string, value: number) =>
   fireEvent.change(screen.getByRole('slider', { name }), { target: { value } });
 
 const toggleMoodPanel = (container: HTMLElement) =>
-  fireEvent.click(container.querySelector('.fa-sliders-h')!);
+  fireEvent.click(
+    within(container).getByRole('button', { name: 'Mood' })
+  );
 
 let playing: Set<HTMLMediaElement>;
 
@@ -67,17 +69,15 @@ test('noises keep playing when the Mood panel is closed', () => {
 
 test('the rain slider controls the rain sound and background', () => {
   const { container } = openApp();
-  const background = () =>
-    container.querySelector('.videoIn source')!.getAttribute('src');
   toggleMoodPanel(container);
 
   setSlider('City rain', 60);
-  expect(background()).toContain('Day-rainny');
+  expect(background(container)).toContain('Day-rainny');
   setSlider('City rain', 70);
-  expect(background()).toContain('Day-rainny');
+  expect(background(container)).toContain('Day-rainny');
   expect(noiseAudio(container, 'rain_city').volume).toBeCloseTo(0.7);
   setSlider('City rain', 0);
-  expect(background()).toContain('Day-sunny');
+  expect(background(container)).toContain('Day-sunny');
 });
 
 test('settings are remembered after a reload', () => {
@@ -105,10 +105,7 @@ test('mixes can be applied, saved, reused after a reload and deleted', () => {
   toggleMoodPanel(first.container);
   fireEvent.click(screen.getByRole('button', { name: 'Rainy night' }));
   expect(noiseAudio(first.container, 'fireplace').volume).toBeCloseTo(0.4);
-  expect(first.container.querySelector('.videoIn source')).toHaveAttribute(
-    'src',
-    expect.stringContaining('rainny')
-  );
+  expect(background(first.container)).toContain('rainny');
 
   setSlider('Fan', 30);
   fireEvent.change(screen.getByRole('textbox', { name: 'Mix name' }), {
@@ -129,7 +126,7 @@ test('mixes can be applied, saved, reused after a reload and deleted', () => {
 });
 
 test('keyboard shortcuts work, except while typing', () => {
-  const { container } = openApp();
+  openApp();
   fireEvent.keyDown(document.body, { key: ' ' });
   expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
   fireEvent.keyDown(document.body, { key: 'n' });
@@ -137,7 +134,7 @@ test('keyboard shortcuts work, except while typing', () => {
   fireEvent.keyDown(document.body, { key: 'd' });
   expect(screen.getByRole('switch', { name: 'Night mode' })).toBeChecked();
 
-  fireEvent.click(container.querySelector('.fa-book-reader')!);
+  fireEvent.click(screen.getByRole('button', { name: 'Focus Mode' }));
   fireEvent.keyDown(screen.getByPlaceholderText('Enter list'), { key: 'n' });
   expect(screen.getByText('Hot')).toBeInTheDocument();
 });

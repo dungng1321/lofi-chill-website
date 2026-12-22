@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ISong } from './songs';
 import './Playlist.scss';
 
@@ -44,7 +46,7 @@ const Playlist = ({ songs, index, isPlaying, onSelect }: IPlaylistProps) => {
           <b></b>
         </i>
         <span>{songs[index].name}</span>
-        <i className={`fas fa-chevron-${isOpen ? 'down' : 'up'}`}></i>
+        <FontAwesomeIcon icon={isOpen ? faChevronDown : faChevronUp} />
       </button>
       {isOpen && (
         <ul className='playlist' aria-label='Songs'>

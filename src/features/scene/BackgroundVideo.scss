@@ -21,13 +21,3 @@
   opacity: 0;
   transition: opacity 1s;
 }
-
-.videoFadeIn {
-  animation: videoFadeIn 1s;
-}
-
-@keyframes videoFadeIn {
-  from {
-    opacity: 0;
-  }
-}

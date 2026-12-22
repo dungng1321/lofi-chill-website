@@ -1,10 +1,16 @@
+import {
+  IconDefinition,
+  faCampground,
+  faHouse,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { changeScene, Scene } from './sceneSlice';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import './ScenePicker.scss';
 
-const scenes: { id: Scene; name: string; icon: string }[] = [
-  { id: 'room', name: 'Room', icon: 'fa-home' },
-  { id: 'camping', name: 'Camping', icon: 'fa-campground' },
+const scenes: { id: Scene; name: string; icon: IconDefinition }[] = [
+  { id: 'room', name: 'Room', icon: faHouse },
+  { id: 'camping', name: 'Camping', icon: faCampground },
 ];
 
 const ScenePicker = () => {
@@ -19,7 +25,7 @@ const ScenePicker = () => {
           aria-pressed={scene === id}
           onClick={() => dispatch(changeScene(id))}
         >
-          <i className={`fas ${icon}`}></i>
+          <FontAwesomeIcon icon={icon} />
           {name}
         </button>
       ))}

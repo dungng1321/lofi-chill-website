@@ -1,3 +1,12 @@
+import {
+  IconDefinition,
+  faGuitar,
+  faMoon,
+  faMugSaucer,
+  faVolumeHigh,
+  faVolumeLow,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Slider from '@mui/material/Slider';
 import Stack from '@mui/material/Stack';
 import { useAppDispatch, useAppSelector } from '@/store/store';
@@ -6,10 +15,10 @@ import { Mood } from './songs';
 import { changeVolume } from './volumeSlice';
 import './MoodPicker.scss';
 
-const moods: { id: Mood; name: string; icon: string }[] = [
-  { id: 'sleep', name: 'Sleep', icon: 'fa-moon' },
-  { id: 'jazzy', name: 'Jazzy', icon: 'fa-guitar' },
-  { id: 'chill', name: 'Chill', icon: 'fa-coffee' },
+const moods: { id: Mood; name: string; icon: IconDefinition }[] = [
+  { id: 'sleep', name: 'Sleep', icon: faMoon },
+  { id: 'jazzy', name: 'Jazzy', icon: faGuitar },
+  { id: 'chill', name: 'Chill', icon: faMugSaucer },
 ];
 
 const MoodPicker = () => {
@@ -27,21 +36,21 @@ const MoodPicker = () => {
             onClick={() => dispatch(changeMood(id))}
             className={`item ${mood === id ? 'active' : ''}`}
           >
-            <i className={`fas ${icon} fa-2x`}></i>
+            <FontAwesomeIcon icon={icon} size='2x' />
             <span>{name}</span>
           </button>
         ))}
       </div>
       <div className='volume'>
         <Stack spacing={2} direction='row' sx={{ mb: 1, alignItems: 'center' }}>
-          <i className='fas fa-volume-down fa-lg'></i>
+          <FontAwesomeIcon icon={faVolumeLow} size='lg' />
           <Slider
             className='volume-slider'
             aria-label='Volume'
             value={volume}
             onChange={(_, value) => dispatch(changeVolume(value as number))}
           />
-          <i className='fas fa-volume-up fa-lg'></i>
+          <FontAwesomeIcon icon={faVolumeHigh} size='lg' />
         </Stack>
       </div>
     </>

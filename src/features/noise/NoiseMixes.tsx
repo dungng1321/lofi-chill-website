@@ -1,4 +1,6 @@
 import { FormEvent, useState } from 'react';
+import { faXmark } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { defaultMixes, IMix, noises, RAIN_ID } from './noises';
 import { removeMix, saveMix } from './mixSlice';
 import { setNoiseVolumes } from './noiseSlice';
@@ -67,7 +69,7 @@ const NoiseMixes = () => {
               aria-label={`Delete mix ${mix.name}`}
               onClick={() => dispatch(removeMix(mix.name))}
             >
-              <i className='fas fa-times'></i>
+              <FontAwesomeIcon icon={faXmark} />
             </button>
           </span>
         ))}

@@ -1,3 +1,5 @@
+import { faCloudRain } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import { changeRainVolume } from './rainSlice';
@@ -22,7 +24,7 @@ const RainButton = () => {
         aria-pressed={volume > 0}
         onClick={toggleRain}
       >
-        <i className='icon fas fa-cloud-rain'></i>
+        <FontAwesomeIcon icon={faCloudRain} />
       </button>
     </div>
   );

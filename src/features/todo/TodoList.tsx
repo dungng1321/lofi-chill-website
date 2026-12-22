@@ -1,3 +1,5 @@
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { FormEvent, useState } from "react";
 import { addTodo, removeTodo, toggleTodo } from './todoSlice';
 import './TodoList.scss';
@@ -52,7 +54,7 @@ const TodoList = () => {
                   aria-label={`Delete ${name}`}
                   onClick={() => dispatch(removeTodo(name))}
                 >
-                  <i className='fas fa-trash'></i>
+                  <FontAwesomeIcon icon={faTrash} />
                 </button>
               </li>
             ))}
