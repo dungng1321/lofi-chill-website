@@ -1,10 +1,9 @@
-$surface: #14141d;
-$accent: #f3a952;
+@use '@/styles/theme' as *;
 
-.todoList {
+.todos {
   margin-top: 12px;
 
-  .todoList__form {
+  .form {
     display: flex;
     gap: 8px;
 
@@ -20,7 +19,7 @@ $accent: #f3a952;
       border-radius: 12px;
 
       &::placeholder {
-        color: #a9adb5;
+        color: $muted;
       }
     }
 
@@ -34,17 +33,17 @@ $accent: #f3a952;
     }
   }
 
-  .todoList__error {
+  .error {
     margin-top: 8px;
-    color: #ff8a80;
+    color: $danger;
   }
 
-  .todoList__count {
+  .count {
     margin-top: 12px;
     text-align: center;
   }
 
-  .todoList__items {
+  .items {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -83,7 +82,7 @@ $accent: #f3a952;
       cursor: pointer;
 
       &:checked + span {
-        color: #a9adb5;
+        color: $muted;
         text-decoration: line-through;
       }
     }
@@ -97,7 +96,7 @@ $accent: #f3a952;
       background: transparent;
 
       &:hover {
-        color: #ff8a80;
+        color: $danger;
       }
     }
   }

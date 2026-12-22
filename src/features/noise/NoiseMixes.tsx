@@ -6,7 +6,7 @@ import { removeMix, saveMix } from './mixSlice';
 import { setNoiseVolumes } from './noiseSlice';
 import { changeRainVolume } from '@/features/scene/rainSlice';
 import { useAppDispatch, useAppSelector } from '@/store/store';
-import './NoiseMixes.scss';
+import styles from './NoiseMixes.module.scss';
 
 const allIds = [RAIN_ID, ...noises.map(({ id }) => id)];
 
@@ -36,10 +36,10 @@ const NoiseMixes = () => {
   };
 
   return (
-    <div className='mixes'>
-      <div className='mixes__list'>
+    <div className={styles.mixes}>
+      <div className={styles.list}>
         <button
-          className='mixes__button'
+          className={styles.button}
           aria-pressed={isSilent}
           onClick={() => applyMix({})}
         >
@@ -48,7 +48,7 @@ const NoiseMixes = () => {
         {defaultMixes.map((mix) => (
           <button
             key={mix.name}
-            className='mixes__button'
+            className={styles.button}
             aria-pressed={isPlaying(mix)}
             onClick={() => applyMix(mix.volumes)}
           >
@@ -56,16 +56,16 @@ const NoiseMixes = () => {
           </button>
         ))}
         {saved.map((mix) => (
-          <span key={mix.name} className='mixes__saved'>
+          <span key={mix.name} className={styles.saved}>
             <button
-              className='mixes__button'
+              className={styles.button}
               aria-pressed={isPlaying(mix)}
               onClick={() => applyMix(mix.volumes)}
             >
               {mix.name}
             </button>
             <button
-              className='mixes__remove'
+              className={styles.remove}
               aria-label={`Delete mix ${mix.name}`}
               onClick={() => dispatch(removeMix(mix.name))}
             >
@@ -75,7 +75,7 @@ const NoiseMixes = () => {
         ))}
       </div>
       {!isSilent && (
-        <form className='mixes__form' onSubmit={submitHandler}>
+        <form className={styles.form} onSubmit={submitHandler}>
           <input
             type='text'
             aria-label='Mix name'
@@ -84,7 +84,7 @@ const NoiseMixes = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
-          <button className='mixes__button' type='submit'>
+          <button className={styles.button} type='submit'>
             Save
           </button>
         </form>

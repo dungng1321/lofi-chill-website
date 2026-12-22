@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import './Player.scss';
+import styles from './Player.module.scss';
 import { useAppSelector } from '@/store/store';
 import useShortcut from '@/hooks/useShortcut';
 import { ISong } from './songs';
@@ -72,15 +72,15 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
           setIsPlaying(true);
         }}
       />
-      <div className='music-player'>
+      <div>
         <audio
           src={song.src}
           ref={audioElement}
           onEnded={() => skipSong(1)}
         ></audio>
-        <div className='music-player--controls'>
+        <div className={styles.controls}>
           <button
-            className='skip-btn'
+            className={styles.skipBtn}
             aria-label='Previous song'
             title='Previous song (P)'
             onClick={() => skipSong(-1)}
@@ -88,7 +88,7 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
             <img src='/assets/icons/prev.svg' alt='' />
           </button>
           <button
-            className='play-btn'
+            className={styles.playBtn}
             aria-label={isPlaying ? "Pause" : "Play"}
             title={isPlaying ? "Pause (Space)" : "Play (Space)"}
             onClick={() => setIsPlaying(!isPlaying)}
@@ -100,7 +100,7 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
             )}
           </button>
           <button
-            className='skip-btn'
+            className={styles.skipBtn}
             aria-label='Next song'
             title='Next song (N)'
             onClick={() => skipSong(1)}

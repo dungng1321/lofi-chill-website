@@ -4,7 +4,6 @@ import { config } from '@fortawesome/fontawesome-svg-core';
 import { APP_DESCRIPTION, APP_NAME } from '@/config';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.scss';
-import 'bootstrap/dist/css/bootstrap.min.css';
 
 // The icon styles are imported above instead of being injected at runtime
 config.autoAddCss = false;

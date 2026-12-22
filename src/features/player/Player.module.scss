@@ -1,10 +1,10 @@
-.music-player--controls {
+.controls {
   display: flex;
   align-items: center;
 }
 
-.play-btn,
-.skip-btn {
+.playBtn,
+.skipBtn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,18 +18,18 @@
   }
 }
 
-.play-btn {
+.playBtn {
   width: clamp(72px, 4.2vw, 110px);
   margin: 0 6px;
 }
 
-.skip-btn {
+.skipBtn {
   width: clamp(44px, 2.4vw, 60px);
   height: clamp(44px, 2.4vw, 60px);
 }
 
 @media (max-width: 768px), (max-height: 500px) {
-  .play-btn {
+  .playBtn {
     width: 52px;
   }
 }

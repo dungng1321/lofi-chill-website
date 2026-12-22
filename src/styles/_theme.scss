@@ -1,0 +1,24 @@
+$accent: #f3a952;
+$surface: #14141d;
+$muted: #a9adb5;
+$line: #4e5054;
+$danger: #ff8a80;
+$overlay: rgba(0, 0, 0, 0.8);
+
+$phone: '(max-width: 600px) and (orientation: portrait)';
+// 2K screens and up
+$large: '(min-width: 2200px)';
+
+// Space taken by the header (10%) and the footer (15%), which never get
+// smaller than 56px and 72px. Everything else stays between the two.
+$header-height: max(56px + env(safe-area-inset-top), 10%);
+$footer-height: max(72px + env(safe-area-inset-bottom), 15%);
+
+// Fades out while FocusClock is on screen
+@mixin hidden-in-focus-mode {
+  transition: opacity 0.6s;
+
+  :global(.focusMode) & {
+    opacity: 0;
+  }
+}

@@ -1,6 +1,6 @@
 import { RefObject, useEffect, useState } from 'react';
 import Slider from '@mui/material/Slider';
-import './SongProgress.scss';
+import styles from './SongProgress.module.scss';
 
 export interface ISongProgressProps {
   audioElement: RefObject<HTMLAudioElement | null>;
@@ -33,7 +33,7 @@ const SongProgress = ({ audioElement }: ISongProgressProps) => {
   };
 
   return (
-    <div className='song-progress'>
+    <div className={styles.songProgress}>
       <span>{formatTime(time)}</span>
       <Slider
         size='small'

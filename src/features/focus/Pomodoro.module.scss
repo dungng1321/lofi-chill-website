@@ -1,3 +1,5 @@
+@use '@/styles/theme' as *;
+
 .pomodoro {
   display: flex;
   flex-direction: column;
@@ -9,7 +11,7 @@
     margin: 0;
   }
 
-  .pomodoro__phase {
-    color: #f3a952;
+  .phase {
+    color: $accent;
   }
 }

@@ -3,7 +3,7 @@ import { changeRainVolume } from '@/features/scene/rainSlice';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import { noises } from './noises';
 import { changeNoiseVolume } from './noiseSlice';
-import './NoiseSliders.scss';
+import styles from './NoiseSliders.module.scss';
 
 interface INoiseSliderProps {
   name: string;
@@ -12,10 +12,10 @@ interface INoiseSliderProps {
 }
 
 const NoiseSlider = ({ name, volume, onChange }: INoiseSliderProps) => (
-  <div className='noise-option'>
+  <div className={styles.noiseOption}>
     <p>{name}</p>
     <Slider
-      className='slider'
+      className={styles.slider}
       aria-label={name}
       value={volume}
       onChange={(_, value) => onChange(value as number)}
@@ -29,7 +29,7 @@ const NoiseSliders = () => {
   const { volume: rainVolume } = useAppSelector((state) => state.rain);
 
   return (
-    <div className='backgroundNoise'>
+    <div className={styles.sliders}>
       <NoiseSlider
         name='City rain'
         volume={rainVolume}

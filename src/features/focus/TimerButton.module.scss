@@ -1,0 +1,15 @@
+@use '@/styles/theme' as *;
+
+.button {
+  margin: 0 5px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  color: #c3c6cc;
+  background-color: $surface;
+  border: 1px solid gray;
+
+  &:hover {
+    background-color: $accent;
+    color: white;
+  }
+}

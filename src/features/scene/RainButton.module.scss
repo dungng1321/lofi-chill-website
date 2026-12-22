@@ -1,10 +1,11 @@
-$blue: #91ccc2;
+@use '@/styles/theme' as *;
 
-.wrapper {
+.rain {
+  @include hidden-in-focus-mode;
   position: absolute;
   z-index: 10;
   // Just below the header, centered above the side modifier bar
-  top: calc(max(56px + env(safe-area-inset-top), 10%) + 4px);
+  top: calc(#{$header-height} + 4px);
   right: calc(24px + env(safe-area-inset-right));
   color: white;
   font-size: 1rem;
@@ -30,9 +31,9 @@ $blue: #91ccc2;
   @media (hover: hover) {
     .button:hover {
       width: 125px;
-      background-color: rgba(0, 0, 0, 0.8);
+      background-color: $overlay;
       box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.2);
-      color: $blue;
+      color: #91ccc2;
       transition: 0.3s;
       border: none;
     }
@@ -43,7 +44,7 @@ $blue: #91ccc2;
     transition: 0.05s;
   }
 
-  @media (min-width: 2200px) {
+  @media #{$large} {
     right: calc(28px + env(safe-area-inset-right));
 
     .button {

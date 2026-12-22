@@ -1,4 +1,4 @@
-.containerWrap {
+.digit {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,7 +46,7 @@
 }
 
 @media (max-width: 360px) {
-  .containerWrap {
+  .digit {
     margin: 0 3px;
 
     .digitContainer .singleDigit {

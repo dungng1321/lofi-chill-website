@@ -6,7 +6,7 @@ import DayNightSwitch from '@/features/scene/DayNightSwitch';
 import { toggleDayNight } from '@/features/scene/modeSlice';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
-import './Header.scss';
+import styles from './Header.module.scss';
 
 const Header = () => {
   const dispatch = useAppDispatch();
@@ -27,11 +27,11 @@ const Header = () => {
   };
 
   return (
-    <nav className='wrap'>
-      <a href='/' className='logo' aria-label='Lofi Chill'>
+    <nav className={styles.header}>
+      <a href='/' className={styles.logo} aria-label='Lofi Chill'>
         <img src='/assets/icons/lofi-logo.gif' alt='' />
       </a>
-      <div className='nav-menu'>
+      <div className={styles.menu}>
         <a
           target='_blank'
           rel='noreferrer'
@@ -49,7 +49,7 @@ const Header = () => {
 
         <button
           onClick={fullscreenHandler}
-          className='fullscreen-btn'
+          className={styles.fullscreen}
           aria-label='Full screen'
         >
           <FontAwesomeIcon icon={faExpand} size='lg' />

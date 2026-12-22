@@ -6,7 +6,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { changeScene, Scene } from './sceneSlice';
 import { useAppDispatch, useAppSelector } from '@/store/store';
-import './ScenePicker.scss';
+import styles from './ScenePicker.module.scss';
 
 const scenes: { id: Scene; name: string; icon: IconDefinition }[] = [
   { id: 'room', name: 'Room', icon: faHouse },
@@ -18,7 +18,7 @@ const ScenePicker = () => {
   const { scene } = useAppSelector((state) => state.scene);
 
   return (
-    <div className='scenes'>
+    <div className={styles.scenes}>
       {scenes.map(({ id, name, icon }) => (
         <button
           key={id}

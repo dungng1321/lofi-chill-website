@@ -1,0 +1,79 @@
+@use '@/styles/theme' as *;
+
+.bar {
+  @include hidden-in-focus-mode;
+  --bar-width: 60px;
+  position: absolute;
+  right: calc(16px + env(safe-area-inset-right));
+  // Leaves room for the rain button above on short (landscape) screens
+  top: max(45%, #{$header-height} + 122px);
+  transform: translateY(-50%);
+  width: var(--bar-width);
+  height: 135px;
+  z-index: 11;
+  border-radius: 34px;
+  padding: 10px;
+  color: $muted;
+  background-color: $overlay;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.barButton {
+  padding: 14px;
+  border: none;
+  color: inherit;
+  background: transparent;
+
+  & + & {
+    border-top: 2px solid $line;
+  }
+
+  &[aria-expanded='true'] {
+    color: $accent;
+  }
+}
+
+.bar.open {
+  border-radius: 0 34px 34px 0;
+}
+
+// Phones: the bar lies flat under the header, the panel opens below it
+@media #{$phone} {
+  .bar,
+  .bar.open {
+    top: calc(#{$header-height} + 4px);
+    right: calc(76px + env(safe-area-inset-right));
+    transform: none;
+    flex-direction: row;
+    width: auto;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 22px;
+    font-size: 12px;
+  }
+
+  .barButton {
+    padding: 10px 14px;
+
+    & + & {
+      border: none;
+    }
+  }
+}
+
+// 2K screens and up
+@media #{$large} {
+  .bar {
+    --bar-width: 80px;
+    height: 180px;
+    border-radius: 40px;
+    font-size: 21px;
+  }
+
+  .bar.open {
+    border-radius: 0 40px 40px 0;
+  }
+}

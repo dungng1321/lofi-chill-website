@@ -1,9 +1,12 @@
+@use '@/styles/theme' as *;
+
 .footer {
+  @include hidden-in-focus-mode;
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: max(72px + env(safe-area-inset-bottom), 15%);
+  height: $footer-height;
   // Above the panels, for the list of songs
   z-index: 12;
   display: grid;
@@ -34,7 +37,7 @@
     font-size: clamp(13px, 0.75vw, 20px);
     font-style: italic;
 
-    .author-name {
+    .authorName {
       margin-left: 5px;
       color: white;
       text-decoration: none;
