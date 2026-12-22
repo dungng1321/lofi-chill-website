@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from 'react';
 import styles from './Player.module.scss';
 import { useAppSelector } from '@/store/store';
 import useShortcut from '@/hooks/useShortcut';
@@ -17,52 +17,52 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
   const song = songs[index];
   const { volume } = useAppSelector((state) => state.volume);
 
-  const audioElement = useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    audioElement.current!.volume = volume / 100;
+    audioRef.current!.volume = volume / 100;
   }, [volume]);
 
   useEffect(() => {
-    const audio = audioElement.current!;
+    const audio = audioRef.current!;
     if (isPlaying) {
       audio.play().catch((error) => {
         // Skipping quickly aborts the previous play(), which is fine
-        if (error.name !== "AbortError") setIsPlaying(false);
+        if (error.name !== 'AbortError') setIsPlaying(false);
       });
     } else {
       audio.pause();
     }
   }, [isPlaying, song.src]);
 
-  useShortcut([" ", "k"], () => setIsPlaying(!isPlaying));
-  useShortcut(["n"], () => skipSong(1));
-  useShortcut(["p"], () => skipSong(-1));
+  useShortcut([' ', 'k'], () => setIsPlaying(!isPlaying));
+  useShortcut(['n'], () => skipSong(1));
+  useShortcut(['p'], () => skipSong(-1));
 
   // Lock screen, notification and headset controls
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
+    if (!('mediaSession' in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: song.name,
-      artist: "Lofi Chill",
-      artwork: [{ src: "/logo512.png", sizes: "512x512", type: "image/png" }],
+      artist: 'Lofi Chill',
+      artwork: [{ src: '/logo512.png', sizes: '512x512', type: 'image/png' }],
     });
   }, [song.name]);
 
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
+    if (!('mediaSession' in navigator)) return;
     const { mediaSession } = navigator;
-    mediaSession.playbackState = isPlaying ? "playing" : "paused";
-    mediaSession.setActionHandler("play", () => setIsPlaying(true));
-    mediaSession.setActionHandler("pause", () => setIsPlaying(false));
-    mediaSession.setActionHandler("previoustrack", () => skipSong(-1));
-    mediaSession.setActionHandler("nexttrack", () => skipSong(1));
+    mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+    mediaSession.setActionHandler('play', () => setIsPlaying(true));
+    mediaSession.setActionHandler('pause', () => setIsPlaying(false));
+    mediaSession.setActionHandler('previoustrack', () => skipSong(-1));
+    mediaSession.setActionHandler('nexttrack', () => skipSong(1));
   }, [isPlaying, skipSong]);
 
   return (
     <>
-      <SongProgress audioElement={audioElement} />
+      <SongProgress audioRef={audioRef} />
       <Playlist
         songs={songs}
         index={index}
@@ -75,7 +75,7 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
       <div>
         <audio
           src={song.src}
-          ref={audioElement}
+          ref={audioRef}
           onEnded={() => skipSong(1)}
         ></audio>
         <div className={styles.controls}>
@@ -89,8 +89,8 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
           </button>
           <button
             className={styles.playBtn}
-            aria-label={isPlaying ? "Pause" : "Play"}
-            title={isPlaying ? "Pause (Space)" : "Play (Space)"}
+            aria-label={isPlaying ? 'Pause' : 'Play'}
+            title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             onClick={() => setIsPlaying(!isPlaying)}
           >
             {isPlaying ? (

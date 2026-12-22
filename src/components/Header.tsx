@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faExpand } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -13,13 +14,13 @@ const Header = () => {
   const { mode } = useAppSelector((state) => state.mode);
   const { scene } = useAppSelector((state) => state.scene);
   // It is always night at the campsite
-  const isCamping = scene === "camping";
+  const isCamping = scene === 'camping';
 
   const daynightHandler = () => {
     if (!isCamping) dispatch(toggleDayNight());
   };
 
-  useShortcut(["d"], daynightHandler);
+  useShortcut(['d'], daynightHandler);
 
   const fullscreenHandler = () => {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -28,9 +29,9 @@ const Header = () => {
 
   return (
     <nav className={styles.header}>
-      <a href='/' className={styles.logo} aria-label='Lofi Chill'>
+      <Link href='/' className={styles.logo} aria-label='Lofi Chill'>
         <img src='/assets/icons/lofi-logo.gif' alt='' />
-      </a>
+      </Link>
       <div className={styles.menu}>
         <a
           target='_blank'
@@ -42,7 +43,7 @@ const Header = () => {
           <span>GitHub</span>
         </a>
         <DayNightSwitch
-          mode={isCamping ? "night" : mode}
+          mode={isCamping ? 'night' : mode}
           onChange={daynightHandler}
           disabled={isCamping}
         />

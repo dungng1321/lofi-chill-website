@@ -19,7 +19,9 @@ const BackgroundVideo = () => {
 
   // The camping scene has a single video, the room has one per combination
   const current: VideoId =
-    scene === 'camping' ? scene : `${mode}-${rainVolume > 0 ? 'rain' : 'clear'}`;
+    scene === 'camping'
+      ? scene
+      : `${mode}-${rainVolume > 0 ? 'rain' : 'clear'}`;
 
   // Videos are only downloaded once needed, then kept for the next time.
   // The previous one stays visible until the new one can play.

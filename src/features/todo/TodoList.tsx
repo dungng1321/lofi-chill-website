@@ -1,13 +1,13 @@
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { FormEvent, useState } from "react";
+import { FormEvent, useState } from 'react';
 import { addTodo, removeTodo, toggleTodo } from './todoSlice';
 import styles from './TodoList.module.scss';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 
 const TodoList = () => {
   const dispatch = useAppDispatch();
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
 
   const { todos, isDuplicate } = useAppSelector((state) => state.todo);
   const doneCount = todos.filter(({ complete }) => complete).length;
@@ -16,7 +16,7 @@ const TodoList = () => {
     e.preventDefault();
     if (!name.trim()) return;
     dispatch(addTodo(name.trim()));
-    setName("");
+    setName('');
   };
 
   return (

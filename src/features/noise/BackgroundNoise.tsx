@@ -8,15 +8,15 @@ export interface INoiseAudioProps {
 }
 
 const NoiseAudio = ({ src, volume }: INoiseAudioProps) => {
-  const audioElement = useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const isOn = volume > 0;
 
   useEffect(() => {
-    audioElement.current!.volume = volume / 100;
+    audioRef.current!.volume = volume / 100;
   }, [volume]);
 
   useEffect(() => {
-    const audio = audioElement.current!;
+    const audio = audioRef.current!;
     if (!isOn) {
       audio.pause();
       return;
@@ -36,7 +36,7 @@ const NoiseAudio = ({ src, volume }: INoiseAudioProps) => {
     };
   }, [isOn]);
 
-  return <audio loop preload='none' src={src} ref={audioElement} />;
+  return <audio loop preload='none' src={src} ref={audioRef} />;
 };
 
 // Always mounted, so noises keep playing when the Mood panel is closed

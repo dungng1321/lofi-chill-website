@@ -28,9 +28,7 @@ const CountdownTimer = ({
       <div className={styles.countdown}>
         <TimerDisplay hours={hours} minutes={minutes} seconds={seconds} />
         <div>
-          <TimerButton onClick={cancel}>
-            Cancel
-          </TimerButton>
+          <TimerButton onClick={cancel}>Cancel</TimerButton>
           <TimerButton onClick={isRunning ? pause : resume}>
             {isRunning ? 'Pause' : 'Resume'}
           </TimerButton>
@@ -63,9 +61,7 @@ const CountdownTimer = ({
           </label>
         ))}
       </div>
-      <TimerButton onClick={() => start(total)}>
-        Set Timer
-      </TimerButton>
+      <TimerButton onClick={() => start(total)}>Set Timer</TimerButton>
     </div>
   );
 };

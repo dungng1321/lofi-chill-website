@@ -1,31 +1,48 @@
-# Lofi Music Website
+# 🎧 Lofi Chill
 
-This project is a lofi music website built with Next.js and React. It provides a soothing and relaxing experience for users who enjoy listening to lofi music. The website is designed to create a calming ambiance with its minimalistic and aesthetically pleasing interface.
+_Dim the lights. Pour something warm. Press play._
 
-![Alt text](public/assets/imageDemo/demo1.png)
-![Alt text](public/assets/imageDemo/demo2.png)
+A quiet little room on the internet, where it can rain all night and nobody is in a hurry. Stay to study, to work, or to do nothing at all.
 
+**[Come on in →](https://lofi-chill-website.vercel.app)**
 
-## Features
+![A cozy room with lofi music playing](public/assets/imageDemo/demo1.png)
+![Another view of the room](public/assets/imageDemo/demo2.png)
 
-- **Music Player**: The website includes a music player that allows users to play, pause, skip, and control the volume of the lofi music tracks.
+## 🌙 In the room
 
-- **Noise mixes**: Start a ready-made mix of background noises, or save your own.
+- **Music for your mood**: sleepy, jazzy or just chill. Pick one and let it play.
+- **Rain on the window**: switch it on whenever the day feels too loud.
+- **Little sounds**: a crackling fire, slow waves, a busy café. Blend your own mix and keep it for another night.
+- **Day, night or by the campfire**: change the view when you need a different sky.
+- **Time to focus**: a gentle Pomodoro, or a timer of your own.
+- **A small to-do list**: write it down, and let your mind rest.
+- **Just the view**: the controls fade away when you are still.
 
-### Keyboard shortcuts
+The room remembers how you left it.
 
-| Key | Action |
-| --- | --- |
-| `Space` or `K` | Play / pause |
-| `N` / `P` | Next / previous song |
-| `R` | Rain on / off |
-| `D` | Day / night |
-| `F` | Hide the controls when idle, on / off |
+## ☕ Without leaving the keyboard
 
-## Installation
+| Key            | What happens                           |
+| -------------- | -------------------------------------- |
+| `Space` or `K` | Play or pause the music                |
+| `N` / `P`      | Next song / previous song              |
+| `R`            | Let it rain, or let it stop            |
+| `D`            | Day turns to night, and back           |
+| `F`            | Fade the controls when idle, on or off |
 
-1. Clone the repository
-2. Navigate to the project directory
-3. Install the dependencies: `yarn install`
-4. Start the development server: `yarn dev`
-5. Open http://localhost:3005 in your browser
+## 📼 Behind the scenes
+
+Made slowly with Next.js, React, TypeScript, Redux Toolkit, MUI and Sass.
+
+| Where            | What lives there                                    |
+| ---------------- | --------------------------------------------------- |
+| `src/app`        | The page, its layout and its icons                  |
+| `src/features`   | Player, noise, focus, to-do and scene, each at home |
+| `src/components` | The walls that hold them together                   |
+| `src/store`      | What the room remembers                             |
+| `src/styles`     | The colors of the evening                           |
+
+---
+
+_Take your time. The music isn't going anywhere._ 🌧️

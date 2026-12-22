@@ -3,18 +3,18 @@ import Slider from '@mui/material/Slider';
 import styles from './SongProgress.module.scss';
 
 export interface ISongProgressProps {
-  audioElement: RefObject<HTMLAudioElement | null>;
+  audioRef: RefObject<HTMLAudioElement | null>;
 }
 
 const formatTime = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
-const SongProgress = ({ audioElement }: ISongProgressProps) => {
+const SongProgress = ({ audioRef }: ISongProgressProps) => {
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
   useEffect(() => {
-    const audio = audioElement.current!;
+    const audio = audioRef.current!;
     const update = () => {
       setTime(audio.currentTime);
       // NaN until the song's details are loaded
@@ -25,10 +25,10 @@ const SongProgress = ({ audioElement }: ISongProgressProps) => {
     events.forEach((event) => audio.addEventListener(event, update));
     return () =>
       events.forEach((event) => audio.removeEventListener(event, update));
-  }, [audioElement]);
+  }, [audioRef]);
 
   const seek = (_: Event, value: number | number[]) => {
-    audioElement.current!.currentTime = value as number;
+    audioRef.current!.currentTime = value as number;
     setTime(value as number);
   };
 
