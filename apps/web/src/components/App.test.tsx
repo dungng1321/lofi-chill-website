@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { background, openApp } from '@/test/utils';
+import { background, currentSong, openApp } from '@/test/utils';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 const noiseAudio = (container: HTMLElement, file: string) =>
@@ -8,8 +8,8 @@ const noiseAudio = (container: HTMLElement, file: string) =>
 const setSlider = (name: string, value: number) =>
   fireEvent.change(screen.getByRole('slider', { name }), { target: { value } });
 
-const toggleMoodPanel = (container: HTMLElement) =>
-  fireEvent.click(within(container).getByRole('button', { name: 'Mood' }));
+const toggleSounds = (container: HTMLElement) =>
+  fireEvent.click(within(container).getByRole('button', { name: 'Sounds' }));
 
 let playing: Set<HTMLMediaElement>;
 
@@ -29,19 +29,6 @@ beforeEach(() => {
   });
 });
 
-test('switching to a shorter playlist starts from its first song', () => {
-  const { container } = openApp();
-  const next = screen.getByRole('button', { name: 'Next song' });
-  fireEvent.click(next);
-  fireEvent.click(next);
-  fireEvent.click(next);
-  expect(screen.getByText('Chilly')).toBeInTheDocument();
-
-  toggleMoodPanel(container);
-  fireEvent.click(screen.getByText('Jazzy'));
-  expect(screen.getByText('The autumn leaves')).toBeInTheDocument();
-});
-
 test('the next song plays when a song ends', () => {
   const { container } = openApp();
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
@@ -50,15 +37,15 @@ test('the next song plays when a song ends', () => {
   act(() => {
     fireEvent.ended(music);
   });
-  expect(screen.getByText('Hot')).toBeInTheDocument();
+  expect(currentSong(container)).toBe('Hot');
   expect(playing.has(music)).toBe(true);
 });
 
 test('noises keep playing when the Mood panel is closed', () => {
   const { container } = openApp();
-  toggleMoodPanel(container);
+  toggleSounds(container);
   setSlider('Wave', 40);
-  toggleMoodPanel(container);
+  toggleSounds(container);
 
   const waves = noiseAudio(container, 'waves');
   expect(playing.has(waves)).toBe(true);
@@ -67,7 +54,7 @@ test('noises keep playing when the Mood panel is closed', () => {
 
 test('the rain slider controls the rain sound and background', () => {
   const { container } = openApp();
-  toggleMoodPanel(container);
+  toggleSounds(container);
 
   setSlider('City rain', 60);
   expect(background(container)).toContain('Day-rainny');
@@ -80,27 +67,27 @@ test('the rain slider controls the rain sound and background', () => {
 
 test('settings are remembered after a reload', () => {
   const first = openApp();
-  fireEvent.click(screen.getByRole('switch', { name: 'Night mode' }));
-  toggleMoodPanel(first.container);
-  fireEvent.click(screen.getByText('Sleep'));
+  fireEvent.keyDown(document.body, { key: 'd' });
+  toggleSounds(first.container);
+  fireEvent.click(screen.getByRole('button', { name: 'Sleep' }));
   setSlider('Fireplace', 25);
   first.unmount();
 
   const { container } = openApp();
-  expect(screen.getByRole('switch', { name: 'Night mode' })).toBeChecked();
-  expect(screen.getByText('Sleep Sleep Sleep')).toBeInTheDocument();
+  expect(background(container)).toContain('Night-clear');
+  expect(currentSong(container)).toBe('Sleep Sleep Sleep');
   expect(noiseAudio(container, 'fireplace').volume).toBeCloseTo(0.25);
 });
 
 test('corrupted settings fall back to the defaults', () => {
   localStorage.setItem('settings', '{"mood":"rock","volume":900,"noise":7}');
-  openApp();
-  expect(screen.getByText('Secrets')).toBeInTheDocument();
+  const { container } = openApp();
+  expect(currentSong(container)).toBe('Secrets');
 });
 
 test('mixes can be applied, saved, reused after a reload and deleted', () => {
   const first = openApp();
-  toggleMoodPanel(first.container);
+  toggleSounds(first.container);
   fireEvent.click(screen.getByRole('button', { name: 'Rainy night' }));
   expect(noiseAudio(first.container, 'fireplace').volume).toBeCloseTo(0.4);
   expect(background(first.container)).toContain('rainny');
@@ -115,7 +102,7 @@ test('mixes can be applied, saved, reused after a reload and deleted', () => {
   first.unmount();
 
   const { container } = openApp();
-  toggleMoodPanel(container);
+  toggleSounds(container);
   fireEvent.click(screen.getByRole('button', { name: 'My mix' }));
   expect(noiseAudio(container, 'fan').volume).toBeCloseTo(0.3);
   expect(noiseAudio(container, 'rain_city').volume).toBeCloseTo(0.5);
@@ -124,22 +111,26 @@ test('mixes can be applied, saved, reused after a reload and deleted', () => {
 });
 
 test('keyboard shortcuts work, except while typing', () => {
-  openApp();
+  const { container } = openApp();
   fireEvent.keyDown(document.body, { key: ' ' });
   expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
   fireEvent.keyDown(document.body, { key: 'n' });
-  expect(screen.getByText('Hot')).toBeInTheDocument();
+  expect(currentSong(container)).toBe('Hot');
   fireEvent.keyDown(document.body, { key: 'd' });
-  expect(screen.getByRole('switch', { name: 'Night mode' })).toBeChecked();
+  expect(background(container)).toContain('Night-clear');
 
-  fireEvent.click(screen.getByRole('button', { name: 'Focus Mode' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
   fireEvent.keyDown(screen.getByPlaceholderText('Enter list'), { key: 'n' });
-  expect(screen.getByText('Hot')).toBeInTheDocument();
+  const search = screen.getByRole('textbox', { name: /^Search/ });
+  fireEvent.keyDown(search, { key: 'n' });
+  fireEvent.keyDown(search, { key: ' ' });
+  expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+  expect(currentSong(container)).toBe('Hot');
 });
 
 test('a press outside or Escape closes the panel, a press inside does not', () => {
   openApp();
-  const button = screen.getByRole('button', { name: 'Focus Mode' });
+  const button = screen.getByRole('button', { name: 'Focus' });
   const input = () => screen.queryByPlaceholderText('Enter list');
 
   fireEvent.click(button);

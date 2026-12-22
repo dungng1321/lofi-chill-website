@@ -4,12 +4,12 @@
   margin: 0 5px;
   padding: 6px 14px;
   border-radius: 5px;
-  color: #c3c6cc;
+  color: $paper;
   background-color: $surface;
-  border: 1px solid gray;
+  border: 1px solid $line;
 
   &:hover {
     background-color: $accent;
-    color: white;
+    color: $ink;
   }
 }

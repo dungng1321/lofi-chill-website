@@ -1,0 +1,49 @@
+@use '@/styles/theme' as *;
+
+.music {
+  @include hidden-in-focus-mode;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--music-width);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2.6vh, 28px) calc(28px + env(safe-area-inset-right))
+    calc(8px + env(safe-area-inset-bottom)) 28px;
+
+  @media #{$stacked} {
+    top: var(--scene-height);
+    left: 0;
+    width: auto;
+    padding: 14px calc(16px + env(safe-area-inset-right))
+      calc(8px + env(safe-area-inset-bottom))
+      calc(16px + env(safe-area-inset-left));
+  }
+
+  @media #{$short} {
+    padding: 8px calc(12px + env(safe-area-inset-right)) 6px 12px;
+  }
+}
+
+.credits {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  color: $muted;
+  font-size: 0.8em;
+
+  a {
+    color: inherit;
+
+    & + a {
+      margin-left: 12px;
+    }
+  }
+
+  @media #{$short} {
+    display: none;
+  }
+}

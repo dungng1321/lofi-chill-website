@@ -3,114 +3,47 @@
 .header {
   @include hidden-in-focus-mode;
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: $header-height;
-  z-index: 10;
-  background-image: linear-gradient(180deg, rgba(66, 65, 65, 0.8), transparent);
+  top: 16px;
+  left: 16px;
+  right: 16px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: env(safe-area-inset-top) calc(15px + env(safe-area-inset-right)) 0
-    calc(15px + env(safe-area-inset-left));
+  align-items: flex-start;
+  gap: 8px;
 
-  .logo img {
+  @media #{$stacked} {
+    top: calc(8px + env(safe-area-inset-top));
+    left: calc(12px + env(safe-area-inset-left));
+    right: calc(12px + env(safe-area-inset-right));
+  }
+}
+
+.logo {
+  margin-right: auto;
+
+  img {
     display: block;
-    width: clamp(100px, 8vw, 220px);
+    width: clamp(84px, 7vw, 180px);
     height: auto;
-  }
-
-  .menu {
-    display: flex;
-    flex: 1;
-    justify-content: flex-end;
-    align-items: center;
-    margin: 0 5px;
-
-    a {
-      display: flex;
-      align-items: center;
-      padding: 0 20px;
-      cursor: pointer;
-      text-decoration: none;
-      color: white;
-
-      span {
-        font-size: clamp(13px, 0.75vw, 20px);
-        letter-spacing: 1.4px;
-        position: relative;
-        padding: 0 8px;
-
-        &:after {
-          //make the hover effect on the navbar menu
-          content: '';
-          height: 2px;
-          background: white;
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: -6px;
-          opacity: 0;
-          transform-origin: left center;
-          transition: all 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s;
-          transform: scaleX(0);
-        }
-      }
-      &:hover {
-        //make the hover effect on the navbar menu
-        span:after {
-          transform: scaleX(1);
-          opacity: 1;
-        }
-      }
-    }
+    filter: drop-shadow(0 1px 5px rgba($well, 0.9));
   }
 }
 
-.fullscreen {
-  background-color: transparent;
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: none;
-  color: white;
+  border-radius: 10px;
+  color: $paper;
+  font-size: 1.15em;
+  background-color: $bg;
+}
 
-  @media screen and (max-width: 1024px) {
+// Phones and tablets have no use for it, or do not support it
+.fullscreen {
+  @media (max-width: 1024px) {
     display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .header {
-    padding-left: calc(5px + env(safe-area-inset-left));
-    padding-right: calc(5px + env(safe-area-inset-right));
-
-    .menu {
-      margin: 0;
-
-      a {
-        justify-content: center;
-        min-width: 44px;
-        min-height: 44px;
-        padding: 0;
-        font-size: 20px;
-
-        // Icon only: the label does not fit next to the day/night switch
-        span {
-          display: none;
-        }
-      }
-    }
-  }
-}
-
-@media #{$large} {
-  .header .menu {
-    :global(.MuiSwitch-root) {
-      margin: 8px 18px;
-      transform: scale(1.35);
-    }
-
-    .fullscreen {
-      font-size: 22px;
-    }
   }
 }

@@ -25,7 +25,7 @@
       text-align: center;
       color: white;
       background-color: $surface;
-      border: 1px solid gray;
+      border: 1px solid $line;
       border-radius: 5px;
 
       @media #{$large} {

@@ -1,18 +1,42 @@
+// The colours come from the drawing of the room at dusk
+$bg: #3b2329;
+$well: #2a181c; // sunk into the background, and the shadow of the keys
+$key: #54343a;
+$paper: #f1dfc3; // labels of the cassettes
+$ink: #3a2224;
 $accent: #f3a952;
-$surface: #14141d;
-$muted: #a9adb5;
-$line: #4e5054;
-$danger: #ff8a80;
-$overlay: rgba(0, 0, 0, 0.8);
+$surface: $well;
+$muted: #d3bdb3;
+$line: #7a555b;
+$danger: #ff9d90;
+
+// Loaded in layout.tsx
+$handwriting: var(--font-handwriting), cursive;
 
 $phone: '(max-width: 600px) and (orientation: portrait)';
+// The scene is above the music, instead of beside it
+$stacked: '(max-aspect-ratio: 1/1)';
+// Phones held sideways
+$short: '(max-height: 500px) and (min-aspect-ratio: 1/1)';
+// Small phones: the scene, the cassette and the songs do not fit together
+$tiny: '(max-height: 620px) and (max-aspect-ratio: 1/1)';
 // 2K screens and up
 $large: '(min-width: 2200px)';
 
-// Space taken by the header (10%) and the footer (15%), which never get
-// smaller than 56px and 72px. Everything else stays between the two.
-$header-height: max(56px + env(safe-area-inset-top), 10%);
-$footer-height: max(72px + env(safe-area-inset-bottom), 15%);
+// Sets --mood from the data-mood attribute. White text is readable on each.
+@mixin mood-color {
+  &[data-mood='chill'] {
+    --mood: #b4532d;
+  }
+
+  &[data-mood='jazzy'] {
+    --mood: #62683a;
+  }
+
+  &[data-mood='sleep'] {
+    --mood: #565a83;
+  }
+}
 
 // Fades out while FocusClock is on screen
 @mixin hidden-in-focus-mode {

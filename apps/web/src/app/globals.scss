@@ -1,3 +1,15 @@
+@use '@/styles/theme' as *;
+
+// Shared by the scene and the music, which fill the page together
+:root {
+  --music-width: clamp(380px, 39vw, 760px);
+  --scene-height: clamp(130px, 27vh, 420px);
+
+  @media #{$short} {
+    --music-width: 56vw;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -13,17 +25,11 @@ body {
   margin: 0;
   overflow: hidden;
   font:
-    1rem/1.5 system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    'Noto Sans',
-    'Liberation Sans',
-    Arial,
+    clamp(15px, 0.85vw, 21px) / 1.5 var(--font-body),
+    system-ui,
     sans-serif;
-  color: white;
-  background-color: black;
+  color: $paper;
+  background-color: $bg;
   user-select: none;
   -webkit-user-select: none;
   -webkit-text-size-adjust: 100%;
@@ -71,4 +77,10 @@ input {
 img,
 svg {
   vertical-align: middle;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
 }
