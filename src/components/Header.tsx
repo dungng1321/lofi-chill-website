@@ -1,3 +1,6 @@
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
+import { faExpand } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { AUTHOR_GITHUB_LINK } from '@/config';
 import DayNightSwitch from '@/features/scene/DayNightSwitch';
 import { toggleDayNight } from '@/features/scene/modeSlice';
@@ -35,7 +38,7 @@ const Header = () => {
           href={AUTHOR_GITHUB_LINK}
           aria-label='GitHub'
         >
-          <i className='fab fa-github'></i>
+          <FontAwesomeIcon icon={faGithub} />
           <span>GitHub</span>
         </a>
         <DayNightSwitch
@@ -49,7 +52,7 @@ const Header = () => {
           className='fullscreen-btn'
           aria-label='Full screen'
         >
-          <i className='fas fa-expand fa-lg'></i>
+          <FontAwesomeIcon icon={faExpand} size='lg' />
         </button>
       </div>
     </nav>

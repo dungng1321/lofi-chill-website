@@ -31,9 +31,9 @@ test('controls hide when idle and come back on activity', () => {
 });
 
 test('a running Pomodoro is shown instead of the time', () => {
-  const { container } = openApp();
+  openApp();
   fireEvent.keyDown(document.body, { key: 'f' });
-  fireEvent.click(container.querySelector('.fa-book-reader')!);
+  fireEvent.click(screen.getByRole('button', { name: 'Focus Mode' }));
   fireEvent.click(screen.getByRole('button', { name: 'Start' }));
   wait(60000);
   expect(screen.getByRole('timer')).toHaveTextContent('24:00');

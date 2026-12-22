@@ -1,4 +1,10 @@
 import { useState } from 'react';
+import {
+  IconDefinition,
+  faBookOpenReader,
+  faSliders,
+} from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import FocusClock from '@/features/focus/FocusClock';
 import { toggleFocusMode } from '@/features/focus/focusModeSlice';
 import FocusPanel from '@/features/focus/FocusPanel';
@@ -12,9 +18,9 @@ import './SidePanels.scss';
 
 type Panel = 'mood' | 'focus';
 
-const buttons: { id: Panel; name: string; icon: string }[] = [
-  { id: 'mood', name: 'Mood', icon: 'fa-sliders-h' },
-  { id: 'focus', name: 'Focus Mode', icon: 'fa-book-reader' },
+const buttons: { id: Panel; name: string; icon: IconDefinition }[] = [
+  { id: 'mood', name: 'Mood', icon: faSliders },
+  { id: 'focus', name: 'Focus Mode', icon: faBookOpenReader },
 ];
 
 const SidePanels = () => {
@@ -53,7 +59,7 @@ const SidePanels = () => {
             aria-expanded={openPanel === id}
             onClick={() => setOpenPanel(openPanel === id ? null : id)}
           >
-            <i className={`fas ${icon} fa-2x`}></i>
+            <FontAwesomeIcon icon={icon} size='2x' />
           </button>
         ))}
       </div>

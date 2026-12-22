@@ -1,12 +1,16 @@
+import { useState } from 'react';
 import { useAppSelector } from '@/store/store';
 import './BackgroundVideo.scss';
 
-const roomVideos = {
+const videos = {
   'night-clear': '/assets/video/Night-clear.mp4',
   'night-rain': '/assets/video/Night-rainny.mp4',
   'day-clear': '/assets/video/Day-sunny.mp4',
   'day-rain': '/assets/video/Day-rainny.mp4',
+  camping: '/assets/video/truckCampBackground.mp4',
 };
+
+type VideoId = keyof typeof videos;
 
 const BackgroundVideo = () => {
   const { mode } = useAppSelector((state) => state.mode);
@@ -14,32 +18,36 @@ const BackgroundVideo = () => {
   const { scene } = useAppSelector((state) => state.scene);
 
   // The camping scene has a single video, the room has one per combination
-  const current =
+  const current: VideoId =
     scene === 'camping' ? scene : `${mode}-${rainVolume > 0 ? 'rain' : 'clear'}`;
+
+  // Videos are only downloaded once needed, then kept for the next time.
+  // The previous one stays visible until the new one can play.
+  const [ready, setReady] = useState<VideoId[]>([]);
+  const [visible, setVisible] = useState(current);
+  if (visible !== current && ready.includes(current)) setVisible(current);
+
+  const mounted = (Object.keys(videos) as VideoId[]).filter(
+    (id) => id === current || id === visible || ready.includes(id)
+  );
 
   return (
     <>
-      {Object.entries(roomVideos).map(([id, src]) => (
+      {mounted.map((id) => (
         <video
           key={id}
-          className={id === current ? 'videoIn' : 'videoOut'}
+          data-visible={id === visible}
+          className={id === visible ? 'videoIn' : 'videoOut'}
+          src={videos[id]}
+          onCanPlay={() =>
+            setReady((ids) => (ids.includes(id) ? ids : [...ids, id]))
+          }
           autoPlay
           loop
           muted
           playsInline
-        >
-          <source src={src} type='video/mp4' />
-        </video>
+        />
       ))}
-      {/* Only downloaded when chosen */}
-      {scene === 'camping' && (
-        <video className='videoIn videoFadeIn' autoPlay loop muted playsInline>
-          <source
-            src='/assets/video/truckCampBackground.mp4'
-            type='video/mp4'
-          />
-        </video>
-      )}
     </>
   );
 };
