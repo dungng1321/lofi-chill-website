@@ -1,5 +1,5 @@
-import useShortcut from 'hooks/useShortcut';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import useShortcut from '@/hooks/useShortcut';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import { changeRainVolume } from './rainSlice';
 import './RainButton.scss';
 

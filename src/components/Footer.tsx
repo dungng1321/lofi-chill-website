@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { AUTHOR, AUTHOR_GITHUB_LINK } from 'config';
-import Player from 'features/player/Player';
-import { playlists } from 'features/player/songs';
-import { useAppSelector } from 'store/store';
+import { AUTHOR, AUTHOR_GITHUB_LINK } from '@/config';
+import Player from '@/features/player/Player';
+import { playlists } from '@/features/player/songs';
+import { useAppSelector } from '@/store/store';
 import './Footer.scss';
 
 const Footer = () => {

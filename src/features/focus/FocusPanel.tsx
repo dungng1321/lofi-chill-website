@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import TodoList from 'features/todo/TodoList';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import TodoList from '@/features/todo/TodoList';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import CountdownTimer from './CountdownTimer';
 import { toggleFocusMode } from './focusModeSlice';
 import Pomodoro from './Pomodoro';

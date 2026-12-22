@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { mockAudio, openApp } from 'test/utils';
+import { mockAudio, openApp } from '@/test/utils';
 import { beforeEach, expect, test } from 'vitest';
 
 beforeEach(() => {

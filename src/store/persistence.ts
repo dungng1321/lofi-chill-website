@@ -1,5 +1,5 @@
-import { noises, RAIN_ID } from 'features/noise/noises';
-import { playlists } from 'features/player/songs';
+import { noises, RAIN_ID } from '@/features/noise/noises';
+import { playlists } from '@/features/player/songs';
 import type { RootState } from './store';
 
 const SETTINGS_KEY = 'settings';

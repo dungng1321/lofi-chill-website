@@ -1,8 +1,8 @@
-import { AUTHOR_GITHUB_LINK } from 'config';
-import DayNightSwitch from 'features/scene/DayNightSwitch';
-import { toggleDayNight } from 'features/scene/modeSlice';
-import useShortcut from 'hooks/useShortcut';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { AUTHOR_GITHUB_LINK } from '@/config';
+import DayNightSwitch from '@/features/scene/DayNightSwitch';
+import { toggleDayNight } from '@/features/scene/modeSlice';
+import useShortcut from '@/hooks/useShortcut';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import './Header.scss';
 
 const Header = () => {

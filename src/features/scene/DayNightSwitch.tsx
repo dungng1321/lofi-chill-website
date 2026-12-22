@@ -72,7 +72,9 @@ const DayNightSwitch = ({
           checked={mode === "night"}
           onChange={onChange}
           disabled={disabled}
-          inputProps={{ "aria-label": "Night mode", title: "Day/night (D)" }}
+          slotProps={{
+            input: { "aria-label": "Night mode", title: "Day/night (D)" },
+          }}
         />
       }
       label={""}

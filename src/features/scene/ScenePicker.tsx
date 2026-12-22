@@ -1,5 +1,5 @@
 import { changeScene, Scene } from './sceneSlice';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import './ScenePicker.scss';
 
 const scenes: { id: Scene; name: string; icon: string }[] = [

@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { mockAudio, openApp } from 'test/utils';
+import { mockAudio, openApp } from '@/test/utils';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));

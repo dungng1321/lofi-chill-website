@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import FocusClock from 'features/focus/FocusClock';
-import { toggleFocusMode } from 'features/focus/focusModeSlice';
-import FocusPanel from 'features/focus/FocusPanel';
-import useCountdown from 'features/focus/useCountdown';
-import useIdle from 'features/focus/useIdle';
-import usePomodoro from 'features/focus/usePomodoro';
-import useShortcut from 'hooks/useShortcut';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import FocusClock from '@/features/focus/FocusClock';
+import { toggleFocusMode } from '@/features/focus/focusModeSlice';
+import FocusPanel from '@/features/focus/FocusPanel';
+import useCountdown from '@/features/focus/useCountdown';
+import useIdle from '@/features/focus/useIdle';
+import usePomodoro from '@/features/focus/usePomodoro';
+import useShortcut from '@/hooks/useShortcut';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 import MoodPanel from './MoodPanel';
 import './SidePanels.scss';
 

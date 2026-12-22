@@ -1,5 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { mockAudio, openApp } from 'test/utils';
+import { mockAudio, openApp } from '@/test/utils';
 import { beforeEach, expect, test } from 'vitest';
 
 const background = (container: HTMLElement) =>
@@ -22,7 +22,7 @@ test('the camping scene replaces the room, is always night and is remembered', (
   expect(background(container)).toEqual([
     '/assets/video/truckCampBackground.mp4',
   ]);
-  const nightMode = screen.getByRole('checkbox', { name: 'Night mode' });
+  const nightMode = screen.getByRole('switch', { name: 'Night mode' });
   expect(nightMode).toBeChecked();
   expect(nightMode).toBeDisabled();
   fireEvent.keyDown(document.body, { key: 'd' });

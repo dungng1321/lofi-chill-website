@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { addTodo, removeTodo, toggleTodo } from './todoSlice';
 import './TodoList.scss';
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 
 const TodoList = () => {
   const dispatch = useAppDispatch();

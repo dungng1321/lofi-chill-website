@@ -1,16 +1,9 @@
 import { render } from '@testing-library/react';
-import { Provider } from 'react-redux';
-import App from 'App';
-import { createStore } from 'store/store';
 import { vi } from 'vitest';
+import App from '@/components/App';
 
-// A new store reads localStorage again, like reloading the page does
-export const openApp = () =>
-  render(
-    <Provider store={createStore()}>
-      <App />
-    </Provider>
-  );
+// Every App creates a store from localStorage, like reloading the page does
+export const openApp = () => render(<App />);
 
 export const mockAudio = () => {
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();

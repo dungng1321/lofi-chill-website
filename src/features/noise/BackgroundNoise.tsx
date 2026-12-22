@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { noises, RAIN_SRC } from './noises';
-import { useAppSelector } from 'store/store';
+import { useAppSelector } from '@/store/store';
 
 export interface INoiseAudioProps {
   src: string;

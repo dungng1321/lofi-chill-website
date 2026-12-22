@@ -1,7 +1,7 @@
-import NoiseMixes from 'features/noise/NoiseMixes';
-import NoiseSliders from 'features/noise/NoiseSliders';
-import MoodPicker from 'features/player/MoodPicker';
-import ScenePicker from 'features/scene/ScenePicker';
+import NoiseMixes from '@/features/noise/NoiseMixes';
+import NoiseSliders from '@/features/noise/NoiseSliders';
+import MoodPicker from '@/features/player/MoodPicker';
+import ScenePicker from '@/features/scene/ScenePicker';
 
 const MoodPanel = () => (
   <div className='modifierBox'>
