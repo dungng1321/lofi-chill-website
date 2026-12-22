@@ -44,3 +44,14 @@
     }
   }
 }
+
+@media (max-width: 360px) {
+  .containerWrap {
+    margin: 0 3px;
+
+    .digitContainer .singleDigit {
+      padding: 8px 9px;
+      font-size: 26px;
+    }
+  }
+}

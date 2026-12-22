@@ -32,10 +32,10 @@ const TodoList = () => {
 
   return (
     <div className='todoList'>
-      <Form className='mx-2 my-2' onSubmit={submitHandler}>
+      <Form className='my-2' onSubmit={submitHandler}>
         <Form.Group controlId='inputList'>
-          <Row>
-            <Col xs={9} sm={8}>
+          <Row className='g-2'>
+            <Col>
               <Form.Control
                 type='text'
                 value={list}
@@ -44,7 +44,7 @@ const TodoList = () => {
                 required
               />
             </Col>
-            <Col xs={3} sm={4}>
+            <Col xs='auto'>
               <Button type='submit'>Add</Button>
             </Col>
           </Row>
@@ -61,11 +61,11 @@ const TodoList = () => {
                 variant={listItem.complete ? "success" : "primary"}
                 key={listItem.name}
               >
-                <Row>
-                  <Col xs={8} sm={8}>
+                <Row className='g-2 align-items-center'>
+                  <Col className='todolistName'>
                     - {listItem.name}
                   </Col>
-                  <Col xs={2} sm={2}>
+                  <Col xs='auto'>
                     <Button
                       variant={listItem.complete ? "success" : "danger"} // Update variant
                       onClick={() => handleToggleComplete(listItem.name)}
@@ -77,7 +77,7 @@ const TodoList = () => {
                       )}
                     </Button>
                   </Col>
-                  <Col xs={2} sm={2}>
+                  <Col xs='auto'>
                     <Button
                       variant='dark'
                       onClick={() => handleDelete(listItem.name)}
