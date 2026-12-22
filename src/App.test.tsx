@@ -1,0 +1,113 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { Provider } from 'react-redux';
+import App from './App';
+import { createStore } from './store/store';
+
+// A new store reads localStorage again, like reloading the page does
+const openApp = () =>
+  render(
+    <Provider store={createStore()}>
+      <App />
+    </Provider>
+  );
+
+const noiseAudio = (container: HTMLElement, file: string) =>
+  container.querySelector(`audio[src*="${file}"]`) as HTMLAudioElement;
+
+const setSlider = (name: string, value: number) =>
+  fireEvent.change(screen.getByRole('slider', { name }), { target: { value } });
+
+const toggleMoodPanel = (container: HTMLElement) =>
+  fireEvent.click(container.querySelector('.fa-sliders-h')!);
+
+let playing: Set<HTMLMediaElement>;
+
+beforeEach(() => {
+  localStorage.clear();
+  playing = new Set();
+  jest
+    .spyOn(HTMLMediaElement.prototype, 'play')
+    .mockImplementation(function (this: HTMLMediaElement) {
+      playing.add(this);
+      return Promise.resolve();
+    });
+  jest
+    .spyOn(HTMLMediaElement.prototype, 'pause')
+    .mockImplementation(function (this: HTMLMediaElement) {
+      playing.delete(this);
+    });
+});
+
+afterEach(() => jest.restoreAllMocks());
+
+test('switching to a shorter playlist starts from its first song', () => {
+  const { container } = openApp();
+  const next = screen.getByRole('button', { name: 'Next song' });
+  fireEvent.click(next);
+  fireEvent.click(next);
+  fireEvent.click(next);
+  expect(screen.getByText('Song name: Chilly')).toBeInTheDocument();
+
+  toggleMoodPanel(container);
+  fireEvent.click(screen.getByText('Jazzy'));
+  expect(screen.getByText('Song name: The autumn leaves')).toBeInTheDocument();
+});
+
+test('the next song plays when a song ends', () => {
+  const { container } = openApp();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  const music = noiseAudio(container, 'lofi');
+  playing.clear();
+  act(() => {
+    fireEvent.ended(music);
+  });
+  expect(screen.getByText('Song name: Hot')).toBeInTheDocument();
+  expect(playing.has(music)).toBe(true);
+});
+
+test('noises keep playing when the Mood panel is closed', () => {
+  const { container } = openApp();
+  toggleMoodPanel(container);
+  setSlider('Wave', 40);
+  toggleMoodPanel(container);
+
+  const waves = noiseAudio(container, 'waves');
+  expect(playing.has(waves)).toBe(true);
+  expect(waves.volume).toBeCloseTo(0.4);
+});
+
+test('the rain slider controls the rain sound and background', () => {
+  const { container } = openApp();
+  const background = () =>
+    container.querySelector('.videoIn source')!.getAttribute('src');
+  toggleMoodPanel(container);
+
+  setSlider('City rain', 60);
+  expect(background()).toContain('Day-rainny');
+  setSlider('City rain', 70);
+  expect(background()).toContain('Day-rainny');
+  expect(noiseAudio(container, 'rain_city').volume).toBeCloseTo(0.7);
+  setSlider('City rain', 0);
+  expect(background()).toContain('Day-sunny');
+});
+
+test('settings are remembered after a reload', () => {
+  const first = openApp();
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Night mode' }));
+  toggleMoodPanel(first.container);
+  fireEvent.click(screen.getByText('Sleep'));
+  setSlider('Fireplace', 25);
+  first.unmount();
+
+  const { container } = openApp();
+  expect(screen.getByRole('checkbox', { name: 'Night mode' })).toBeChecked();
+  expect(screen.getByText('Song name: Sleep Sleep Sleep')).toBeInTheDocument();
+  expect(noiseAudio(container, 'fireplace').volume).toBeCloseTo(0.25);
+});
+
+test('corrupted settings fall back to the defaults', () => {
+  localStorage.setItem('settings', '{"mood":"rock","volume":900,"noise":7}');
+  openApp();
+  expect(screen.getByText('Song name: Secrets')).toBeInTheDocument();
+});

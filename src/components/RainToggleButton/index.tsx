@@ -1,41 +1,23 @@
-import{ useState } from "react";
-import { changeRainStatus } from "../../store/slice/rainSlice";
-import ReactAudioPlayer from "react-audio-player";
+import { setRain } from "../../store/slice/rainSlice";
 
 import "./styles.scss";
 import { RootState, useAppDispatch, useAppSelector } from "../../store/store";
 
 const RainToggleButton = () => {
   const dispatch = useAppDispatch();
-  const rain = useAppSelector((state: RootState) => state.rain);
-  const { rainMode, rainValue } = rain;
-
-  const [buttonClick, setButtonClick] = useState(false);
+  const { rainValue } = useAppSelector((state: RootState) => state.rain);
 
   const rainButtonHandler = () => {
-    if (rainValue === 0)
-      dispatch(changeRainStatus({ currentStatus: rainMode, value: 30 }));
-    else dispatch(changeRainStatus({ currentStatus: rainMode, value: 0 }));
-    setButtonClick(!buttonClick);
+    dispatch(
+      rainValue === 0
+        ? setRain({ rainMode: "rain", rainValue: 30 })
+        : setRain({ rainMode: "clear", rainValue: 0 })
+    );
   };
 
   return (
     <div className='wrapper'>
-      {buttonClick && (
-        <ReactAudioPlayer
-          preload='auto'
-          autoPlay
-          src='./assets/musics/rain_city.mp3'
-          loop
-          volume={rainValue / 100}
-        />
-      )}
-      <div
-        className='button'
-        onClick={rainButtonHandler}
-        // onMouseOver={}
-        // onMouseOut={MouseOut}
-      >
+      <div className='button' onClick={rainButtonHandler}>
         <div className='icon'>
           <i className='fas fa-cloud-rain'></i>
         </div>

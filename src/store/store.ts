@@ -3,6 +3,8 @@ import rainReducer from './slice/rainSlice';
 import moodReducer from './slice/moodSlice';
 import modeReducer from './slice/modeSlice';
 import changgeVolumeReducer from './slice/changeVolumeSlice';
+import noiseReducer from './slice/noiseSlice';
+import { loadSettings, saveSettings } from './settings';
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 
@@ -18,13 +20,22 @@ const rootReducer = combineReducers({
     mood: moodReducer,
     mode: modeReducer,
     volume: changgeVolumeReducer,
+    noise: noiseReducer,
 });
 
-const store = configureStore({
-    reducer: rootReducer,
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware({
-        serializableCheck: false,
-    }),
-});
+// Starts from the settings saved in this browser and keeps them up to date
+export const createStore = () => {
+    const store = configureStore({
+        reducer: rootReducer,
+        preloadedState: loadSettings(),
+        middleware: (getDefaultMiddleware) => getDefaultMiddleware({
+            serializableCheck: false,
+        }),
+    });
+    store.subscribe(() => saveSettings(store.getState()));
+    return store;
+};
+
+const store = createStore();
 
 export default store;

@@ -1,74 +1,66 @@
 import { useState, useRef, useEffect } from "react";
 import "./styles.scss";
 import { RootState, useAppSelector } from "../../store/store";
+import { ISong } from "../../types/interface";
 
 export interface IPlayerProps {
-  currentSongIndex: number;
-  setCurrentSongIndex: any;
-  songs: any;
+  song: ISong;
+  skipSong: (step: 1 | -1) => void;
 }
 
-const Player = ({
-  currentSongIndex,
-  setCurrentSongIndex,
-  songs,
-}: IPlayerProps) => {
-  const data = useAppSelector((state: RootState) => state.volume);
+const Player = ({ song, skipSong }: IPlayerProps) => {
+  const { volumeValue } = useAppSelector((state: RootState) => state.volume);
 
-  const { volumeValue } = data;
-
-  const audioElement = useRef<any>();
+  const audioElement = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
+    audioElement.current!.volume = volumeValue / 100;
+  }, [volumeValue]);
+
+  useEffect(() => {
+    const audio = audioElement.current!;
     if (isPlaying) {
-      audioElement.current.play();
-    } else {
-      audioElement.current.pause();
-    }
-    audioElement.current.volume = volumeValue / 100;
-  });
-
-  const SkipSong = (forwards = true) => {
-    if (forwards) {
-      setCurrentSongIndex(() => {
-        let temp = currentSongIndex;
-        temp++;
-
-        if (temp > songs.length - 1) {
-          temp = 0;
-        }
-
-        return temp;
+      audio.play().catch((error) => {
+        // Skipping quickly aborts the previous play(), which is fine
+        if (error.name !== "AbortError") setIsPlaying(false);
       });
     } else {
-      setCurrentSongIndex(() => {
-        let temp = currentSongIndex;
-        temp--;
-
-        if (temp < 0) {
-          temp = songs.length - 1;
-        }
-
-        return temp;
-      });
+      audio.pause();
     }
-  };
+  }, [isPlaying, song.src]);
+
   return (
     <div className='music-player'>
-      <audio loop src={songs[currentSongIndex].src} ref={audioElement}></audio>
+      <audio
+        src={song.src}
+        ref={audioElement}
+        onEnded={() => skipSong(1)}
+      ></audio>
       <div className='music-player--controls'>
-        <button className='skip-btn' onClick={() => SkipSong(false)}>
+        <button
+          className='skip-btn'
+          aria-label='Previous song'
+          onClick={() => skipSong(-1)}
+        >
           <img src='/assets/icons/prev.svg' alt='' />
         </button>
-        <button className='play-btn' onClick={() => setIsPlaying(!isPlaying)}>
+        <button
+          className='play-btn'
+          aria-label={isPlaying ? "Pause" : "Play"}
+          onClick={() => setIsPlaying(!isPlaying)}
+        >
           {isPlaying ? (
             <img src='/assets/icons/pause.svg' alt='' />
           ) : (
             <img src='/assets/icons/play.svg' alt='' />
           )}
         </button>
-        <button className='skip-btn' onClick={() => SkipSong()}>
+        <button
+          className='skip-btn'
+          aria-label='Next song'
+          onClick={() => skipSong(1)}
+        >
           <img src='/assets/icons/next.svg' alt='' />
         </button>
       </div>

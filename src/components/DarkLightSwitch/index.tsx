@@ -6,6 +6,10 @@ export interface IDarkLightSwitchProps {
   theme: any;
 }
 
+export interface IDarkLightSwitchToggleProps extends IDarkLightSwitchProps {
+  onChange: () => void;
+}
+
 const MaterialUISwitch = styled(Switch)(({ theme }: IDarkLightSwitchProps) => ({
   width: 62,
   height: 34,
@@ -53,10 +57,18 @@ const MaterialUISwitch = styled(Switch)(({ theme }: IDarkLightSwitchProps) => ({
   },
 }));
 
-const DarkLightSwitch = ({ theme }: IDarkLightSwitchProps) => {
+const DarkLightSwitch = ({ theme, onChange }: IDarkLightSwitchToggleProps) => {
   return (
     <FormControlLabel
-      control={<MaterialUISwitch sx={{ m: 1 }} theme={theme} />}
+      control={
+        <MaterialUISwitch
+          sx={{ m: 1 }}
+          theme={theme}
+          checked={theme === "night"}
+          onChange={onChange}
+          inputProps={{ "aria-label": "Night mode" }}
+        />
+      }
       label={""}
     />
   );

@@ -10,3 +10,10 @@ export interface IModifierBoardProps {
   timerStart: boolean;
   restart: any;
 }
+
+export interface ISong {
+  id: number;
+  name: string;
+  mood: string;
+  src: string;
+}

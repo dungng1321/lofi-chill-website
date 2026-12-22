@@ -1,49 +1,39 @@
-import{ useState } from 'react';
+import { useState } from 'react';
 
 import { chill, jazzy, sleep } from '../../data/songData';
 import './styles.scss';
-import Player from '../../components/Player'
+import Player from '../../components/Player';
+import { ISong } from '../../types/interface';
 import { CONSTANTS } from '../../constants/constants';
 import { RootState, useAppSelector } from '../../store/store';
+
+const playlists: Record<string, ISong[]> = { chill, jazzy, sleep };
 
 const Footer = () => {
   const data = useAppSelector((state: RootState) => state.mood);
 
   const { moodMode } = data;
+  const songs = playlists[moodMode] || chill;
 
-  const [currentSongIndex, setCurrentSongIndex] = useState(0);
+  // Playlists have different lengths, so an index only makes sense for the
+  // mood it was picked in: any other mood starts from its first song
+  const [current, setCurrent] = useState({ mood: moodMode, index: 0 });
+  const index = current.mood === moodMode ? current.index : 0;
+
+  const skipSong = (step: 1 | -1) => {
+    setCurrent({
+      mood: moodMode,
+      index: (index + step + songs.length) % songs.length,
+    });
+  };
 
   return (
     <div className='footer'>
       <div className='song-name'>
-        {moodMode === 'chill' ? (
-          <span>Song name: {chill[currentSongIndex].name}</span>
-        ) : moodMode === 'jazzy' ? (
-          <span>Song name: {jazzy[currentSongIndex].name}</span>
-        ) : (
-          <span>Song name: {sleep[currentSongIndex].name}</span>
-        )}
+        <span>Song name: {songs[index].name}</span>
       </div>
       <div className='controller'>
-        {moodMode === 'chill' ? (
-          <Player
-            currentSongIndex={currentSongIndex}
-            setCurrentSongIndex={setCurrentSongIndex}
-            songs={chill}
-          />
-        ) : moodMode === 'jazzy' ? (
-          <Player
-            currentSongIndex={currentSongIndex}
-            setCurrentSongIndex={setCurrentSongIndex}
-            songs={jazzy}
-          />
-        ) : (
-          <Player
-            currentSongIndex={currentSongIndex}
-            setCurrentSongIndex={setCurrentSongIndex}
-            songs={sleep}
-          />
-        )}
+        <Player song={songs[index]} skipSong={skipSong} />
       </div>
       <div className='author'>
         Made by:

@@ -47,9 +47,7 @@ const Header = () => {
           <i className='fab fa-github'></i>
           <span>GitHub</span>
         </a>
-        <div onClick={daynightHandler}>
-          <DarkLightSwitch theme={mode} />
-        </div>
+        <DarkLightSwitch theme={mode} onChange={daynightHandler} />
 
         <button onClick={fullscreenHandler} className='fullscreen-btn'>
           <i className='fas fa-expand fa-lg'></i>
