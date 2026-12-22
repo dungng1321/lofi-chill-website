@@ -31,18 +31,6 @@ The room remembers how you left it.
 | `D`            | Day turns to night, and back           |
 | `F`            | Fade the controls when idle, on or off |
 
-## 📼 Behind the scenes
-
-Made slowly with Next.js, React, TypeScript, Redux Toolkit, MUI and Sass.
-
-| Where            | What lives there                                    |
-| ---------------- | --------------------------------------------------- |
-| `src/app`        | The page, its layout and its icons                  |
-| `src/features`   | Player, noise, focus, to-do and scene, each at home |
-| `src/components` | The walls that hold them together                   |
-| `src/store`      | What the room remembers                             |
-| `src/styles`     | The colors of the evening                           |
-
 ---
 
 _Take your time. The music isn't going anywhere._ 🌧️
