@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import styles from './Player.module.scss';
 import { useAppSelector } from '@/store/store';
+import Tip from '@/components/Tip';
 import useShortcut from '@/hooks/useShortcut';
 import { ISong } from './songs';
 import Playlist from './Playlist';
@@ -79,34 +80,37 @@ const Player = ({ songs, index, selectSong, skipSong }: IPlayerProps) => {
           onEnded={() => skipSong(1)}
         ></audio>
         <div className={styles.controls}>
-          <button
-            className={styles.skipBtn}
-            aria-label='Previous song'
-            title='Previous song (P)'
-            onClick={() => skipSong(-1)}
-          >
-            <img src='/assets/icons/prev.svg' alt='' />
-          </button>
-          <button
-            className={styles.playBtn}
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-            title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
-            onClick={() => setIsPlaying(!isPlaying)}
-          >
-            {isPlaying ? (
-              <img src='/assets/icons/pause.svg' alt='' />
-            ) : (
-              <img src='/assets/icons/play.svg' alt='' />
-            )}
-          </button>
-          <button
-            className={styles.skipBtn}
-            aria-label='Next song'
-            title='Next song (N)'
-            onClick={() => skipSong(1)}
-          >
-            <img src='/assets/icons/next.svg' alt='' />
-          </button>
+          <Tip text='Previous song' shortcut='P'>
+            <button
+              className={styles.skipBtn}
+              aria-label='Previous song'
+              onClick={() => skipSong(-1)}
+            >
+              <img src='/assets/icons/prev.svg' alt='' />
+            </button>
+          </Tip>
+          <Tip text={isPlaying ? 'Pause' : 'Play'} shortcut='Space'>
+            <button
+              className={styles.playBtn}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+              onClick={() => setIsPlaying(!isPlaying)}
+            >
+              {isPlaying ? (
+                <img src='/assets/icons/pause.svg' alt='' />
+              ) : (
+                <img src='/assets/icons/play.svg' alt='' />
+              )}
+            </button>
+          </Tip>
+          <Tip text='Next song' shortcut='N'>
+            <button
+              className={styles.skipBtn}
+              aria-label='Next song'
+              onClick={() => skipSong(1)}
+            >
+              <img src='/assets/icons/next.svg' alt='' />
+            </button>
+          </Tip>
         </div>
       </div>
     </>

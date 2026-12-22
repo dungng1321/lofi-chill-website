@@ -1,5 +1,6 @@
 import { faCloudRain } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import Tip from '@/components/Tip';
 import useShortcut from '@/hooks/useShortcut';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import { changeRainVolume } from './rainSlice';
@@ -17,15 +18,20 @@ const RainButton = () => {
 
   return (
     <div className={styles.rain}>
-      <button
-        className={styles.button}
-        title='Rain (R)'
-        aria-label='Rain'
-        aria-pressed={volume > 0}
-        onClick={toggleRain}
+      <Tip
+        text={volume > 0 ? 'Stop the rain' : 'Let it rain'}
+        shortcut='R'
+        placement='bottom'
       >
-        <FontAwesomeIcon icon={faCloudRain} />
-      </button>
+        <button
+          className={styles.button}
+          aria-label='Rain'
+          aria-pressed={volume > 0}
+          onClick={toggleRain}
+        >
+          <FontAwesomeIcon icon={faCloudRain} />
+        </button>
+      </Tip>
     </div>
   );
 };

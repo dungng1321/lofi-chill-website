@@ -1,6 +1,7 @@
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { FormEvent, useState } from 'react';
+import Tip from '@/components/Tip';
 import { addTodo, removeTodo, toggleTodo } from './todoSlice';
 import styles from './TodoList.module.scss';
 import { useAppDispatch, useAppSelector } from '@/store/store';
@@ -50,12 +51,14 @@ const TodoList = () => {
                   />
                   <span>{name}</span>
                 </label>
-                <button
-                  aria-label={`Delete ${name}`}
-                  onClick={() => dispatch(removeTodo(name))}
-                >
-                  <FontAwesomeIcon icon={faTrash} />
-                </button>
+                <Tip text='Delete task' placement='left'>
+                  <button
+                    aria-label={`Delete ${name}`}
+                    onClick={() => dispatch(removeTodo(name))}
+                  >
+                    <FontAwesomeIcon icon={faTrash} />
+                  </button>
+                </Tip>
               </li>
             ))}
           </ul>
