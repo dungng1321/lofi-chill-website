@@ -44,6 +44,7 @@ const Home = () => {
         autoPlay
         loop
         muted
+        playsInline
       >
         <source src='/assets/video/Night-clear.mp4' type='video/mp4' />
       </video>
@@ -52,6 +53,7 @@ const Home = () => {
         autoPlay
         loop
         muted
+        playsInline
       >
         <source src='/assets/video/Night-rainny.mp4' type='video/mp4' />
       </video>
@@ -61,6 +63,7 @@ const Home = () => {
         autoPlay
         loop
         muted
+        playsInline
       >
         <source src='/assets/video/Day-sunny.mp4' type='video/mp4' />
       </video>
@@ -69,6 +72,7 @@ const Home = () => {
         autoPlay
         loop
         muted
+        playsInline
       >
         <source src='/assets/video/Day-rainny.mp4' type='video/mp4' />
       </video>
