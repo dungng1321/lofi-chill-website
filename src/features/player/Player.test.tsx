@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { mockAudio, openApp } from 'test/utils';
+import { beforeEach, expect, test } from 'vitest';
 
 beforeEach(() => {
   localStorage.clear();

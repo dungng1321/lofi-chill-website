@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { mockAudio, openApp } from 'test/utils';
+import { beforeEach, expect, test } from 'vitest';
 
 const background = (container: HTMLElement) =>
   Array.from(container.querySelectorAll('.videoIn source')).map((source) =>

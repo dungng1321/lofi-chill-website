@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { Provider } from 'react-redux';
 import { createStore } from 'store/store';
 import TodoList from './TodoList';
+import { expect, test } from 'vitest';
 
 const add = (name: string) => {
   fireEvent.change(screen.getByRole('textbox', { name: 'New task' }), {

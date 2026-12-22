@@ -1,17 +1,17 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { mockAudio, openApp } from 'test/utils';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
+const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 
 beforeEach(() => {
   localStorage.clear();
   mockAudio();
-  jest.useFakeTimers();
-  jest.setSystemTime(new Date(2026, 0, 15, 9, 5));
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026, 0, 15, 9, 5));
 });
 
-afterEach(() => jest.useRealTimers());
+afterEach(() => vi.useRealTimers());
 
 test('controls hide when idle and come back on activity', () => {
   openApp();
