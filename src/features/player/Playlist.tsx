@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import useDismiss from '@/hooks/useDismiss';
 import { ISong } from './songs';
 import styles from './Playlist.module.scss';
 
@@ -15,22 +16,7 @@ export interface IPlaylistProps {
 const Playlist = ({ songs, index, isPlaying, onSelect }: IPlaylistProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (!wrapper.current!.contains(e.target as Node)) setIsOpen(false);
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    document.addEventListener('click', onClick);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('click', onClick);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isOpen]);
+  useDismiss(wrapper, isOpen, () => setIsOpen(false));
 
   return (
     <div className={styles.songName} ref={wrapper}>
